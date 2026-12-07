@@ -1,8 +1,9 @@
 // Contenido de la cinta de Inicio y lo que hace cada control (REQ-002, REQ-004).
-// REQ-008: solo lo que Markdown permite, más el grupo Insertar.
+// REQ-008: solo lo que Markdown permite, más el grupo Insertar. REQ-009: grupo Tema.
 // Nombres según SPEC.md L1258–1330. Esta lista es el catálogo de comandos: no hay otro registro.
 import type { Editor } from '@tiptap/core'
 import { GRUPO_INSERTAR } from './cintaInsertar'
+import { alternarTema, temaActual } from './tema'
 import {
   ArrowDownAZ,
   Bold,
@@ -16,6 +17,7 @@ import {
   List,
   ListOrdered,
   ListTree,
+  Moon,
   MousePointer,
   Pilcrow,
   RemoveFormatting,
@@ -167,6 +169,16 @@ export const CINTA_INICIO: Grupo[] = [
           { id: 'reemplazar', nombre: 'Reemplazar', icono: Replace, texto: 'Reemplazar', deshabilitado: true },
           { id: 'seleccionar', nombre: 'Seleccionar todo', atajo: 'Ctrl+A', icono: MousePointer, texto: 'Seleccionar', accion: (e) => e.chain().focus().selectAll().run() }
         ]
+      }
+    ]
+  },
+  {
+    // REQ-009 D-02: extensión declarada respecto de la SPEC. No depende del documento.
+    nombre: 'Tema',
+    bloques: [
+      {
+        tipo: 'grande',
+        control: { id: 'tema-oscuro', nombre: 'Tema oscuro', icono: Moon, texto: 'Tema oscuro', accion: alternarTema, activo: () => temaActual() === 'oscuro' }
       }
     ]
   }

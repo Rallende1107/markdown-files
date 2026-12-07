@@ -6,6 +6,7 @@ import { controlesDe, type Bloque, type Control, type Estilo, type Grupo } from 
 import { aplicarVinculo, insertarTabla, quitarVinculo, vinculoActual, type Vinculo } from './cintaInsertar'
 import { DialogoVinculo } from './DialogoVinculo'
 import { MenuTabla } from './MenuTabla'
+import { useTema } from './tema'
 
 /** Estado de un control según dónde está el cursor (REQ-004, CAMBIO-02). */
 export function estadoDe(control: Control | Estilo, editor: Editor): EstadoDeControl {
@@ -71,6 +72,7 @@ function BloqueCinta({ bloque, editor, estados, alAbrir }: Props & { bloque: Blo
 
 export function Cinta(props: { grupos: Grupo[]; editor: Editor; contraida: boolean; alContraer: () => void }) {
   const { grupos, editor } = props
+  useTema() // el botón «Tema oscuro» no depende del documento: se redibuja al cambiar el tema (REQ-009)
   const estados = useEditorState({
     editor,
     selector: ({ editor }) =>

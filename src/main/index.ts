@@ -5,6 +5,13 @@ import { archivoDeArgumentos, conExtensionMd } from './rutas'
 
 const FILTRO_MARKDOWN = { name: 'Markdown', extensions: ['md', 'markdown'] }
 
+// Colores de los botones de ventana por tema: color.background.titlebar y color.text.onAccent.
+// Única excepción a «tokens, no literales» (REQ-002 §4.1): el proceso principal no lee CSS.
+const BOTONES_DE_VENTANA = {
+  claro: { color: '#185ABD', symbolColor: '#FFFFFF' },
+  oscuro: { color: '#010E1A', symbolColor: '#EEEFFF' }
+}
+
 let ventana: BrowserWindow
 let rendererListo = false
 let cierreConfirmado = false
@@ -84,6 +91,11 @@ ipcMain.on('edicion', (_evento, operacion: 'cut' | 'copy' | 'paste') => {
   else if (operacion === 'paste') ventana.webContents.paste()
 })
 
+// REQ-009: el renderer avisa el tema al abrir y al cambiarlo.
+ipcMain.on('tema', (_evento, tema: 'claro' | 'oscuro') => {
+  ventana.setTitleBarOverlay({ ...BOTONES_DE_VENTANA[tema === 'oscuro' ? 'oscuro' : 'claro'], height: 48 })
+})
+
 ipcMain.on('cerrar', () => {
   cierreConfirmado = true
   ventana.close()
@@ -95,13 +107,8 @@ function crearVentana(): void {
     height: 800,
     title: 'MD Editor',
     // Sin marco: la barra de título la dibuja el renderer y Windows superpone sus tres botones.
-    // Única excepción a «tokens, no literales» (REQ-002 §4.1): el proceso principal no lee CSS.
     titleBarStyle: 'hidden',
-    titleBarOverlay: {
-      color: '#185ABD', // color.background.titlebar
-      symbolColor: '#FFFFFF', // color.text.onAccent
-      height: 48 // size.titlebarHeight
-    },
+    titleBarOverlay: { ...BOTONES_DE_VENTANA.claro, height: 48 }, // size.titlebarHeight
     webPreferences: {
       preload: join(__dirname, '../preload/index.js'),
       contextIsolation: true,

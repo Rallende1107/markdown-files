@@ -25,6 +25,8 @@ const archivos = {
   },
   /** Cortar, copiar o pegar sobre la selección, como lo haría el teclado. */
   edicion: (operacion: 'cut' | 'copy' | 'paste'): void => ipcRenderer.send('edicion', operacion),
+  /** Pinta los botones de ventana con el tema elegido (REQ-009). */
+  tema: (tema: 'claro' | 'oscuro'): void => ipcRenderer.send('tema', tema),
   /** Cierra la ventana sin volver a preguntar. */
   cerrar: (): void => ipcRenderer.send('cerrar')
 }
