@@ -56,6 +56,54 @@ test('eliminarTablaNoDejaRestos', () => {
   expect(ejecutar(editorEn('antes\n\n' + TABLA + '\ndespués\n', '2'), 'eliminar-tabla')).toBe('antes\n\ndespués\n')
 })
 
+// REQ-019
+const PERSONAS = '| Nombre | Edad |\n| --- | --- |\n| Úrsula | 10 |\n| ana | 2 |\n| Bruno | 1 |\n'
+
+test('ordenarFilasPorLaColumnaDelCursor', () => {
+  expect(ejecutar(editorEn(PERSONAS, 'ana'), 'ordenar-a-z')).toBe(
+    '| Nombre | Edad |\n| --- | --- |\n| ana | 2 |\n| Bruno | 1 |\n| Úrsula | 10 |\n'
+  )
+  // Por la segunda columna, los números por su valor: 1, 2, 10.
+  expect(ejecutar(editorEn(PERSONAS, '2'), 'ordenar-a-z')).toBe(
+    '| Nombre | Edad |\n| --- | --- |\n| Bruno | 1 |\n| ana | 2 |\n| Úrsula | 10 |\n'
+  )
+})
+
+test('ordenarFilasNoMueveElEncabezado', () => {
+  // Con el cursor en el encabezado también ordena, y el encabezado sigue arriba.
+  const editor = editorEn('| z | b |\n| --- | --- |\n| y | 1 |\n| a | 2 |\n', 'z')
+  expect(ejecutar(editor, 'ordenar-a-z')).toBe('| z | b |\n| --- | --- |\n| a | 2 |\n| y | 1 |\n')
+  expect(editor.state.doc.firstChild?.firstChild?.firstChild?.type.name).toBe('tableHeader')
+})
+
+test('ordenarFilasDescendente', () => {
+  expect(ejecutar(editorEn(PERSONAS, '2'), 'ordenar-z-a')).toBe(
+    '| Nombre | Edad |\n| --- | --- |\n| Úrsula | 10 |\n| ana | 2 |\n| Bruno | 1 |\n'
+  )
+})
+
+test('ordenarFilasDejaLasCeldasVaciasAlFinal', () => {
+  const tabla = '| a | b |\n| --- | --- |\n|  | 1 |\n| y | 2 |\n| x | 3 |\n| x | 4 |\n'
+  expect(ejecutar(editorEn(tabla, 'y'), 'ordenar-a-z')).toBe('| a | b |\n| --- | --- |\n| x | 3 |\n| x | 4 |\n| y | 2 |\n|  | 1 |\n')
+  expect(ejecutar(editorEn(tabla, 'y'), 'ordenar-z-a')).toBe('| a | b |\n| --- | --- |\n| y | 2 |\n| x | 3 |\n| x | 4 |\n|  | 1 |\n')
+})
+
+test('ordenarFilasConservaElFormatoDeLasCeldas', () => {
+  const tabla = '| a | b |\n| --- | --- |\n| **z** | `c` |\n| *m* | [v](https://x.cl) |\n'
+  expect(ejecutar(editorEn(tabla, 'm'), 'ordenar-a-z')).toBe('| a | b |\n| --- | --- |\n| *m* | [v](https://x.cl) |\n| **z** | `c` |\n')
+})
+
+test('ordenarFilasSeDeshaceDeUnaVezYConUnaFilaNoHaceNada', () => {
+  const editor = editorEn(PERSONAS, 'ana')
+  // Sin interfaz, Tiptap no carga el plugin de deshacer: se registra a mano (como en buscar.test.ts).
+  for (const plugin of editor.extensionManager.plugins) editor.registerPlugin(plugin)
+  ejecutar(editor, 'ordenar-a-z')
+  expect(guardarMarkdown(editor.getJSON(), LF)).not.toBe(PERSONAS)
+  editor.commands.undo()
+  expect(guardarMarkdown(editor.getJSON(), LF)).toBe(PERSONAS)
+  expect(ejecutar(editorEn('| a |\n| --- |\n| 1 |\n', '1'), 'ordenar-z-a')).toBe('| a |\n| --- |\n| 1 |\n')
+})
+
 test('comandosDeTablaFueraDeUnaTablaNoHacenNada', () => {
   const editor = editorEn('solo texto\n', 'solo texto')
   expect(ejecutar(editor, ...COMANDOS_DE_TABLA.map((comando) => comando.id))).toBe('solo texto\n')
