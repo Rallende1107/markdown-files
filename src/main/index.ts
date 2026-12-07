@@ -56,6 +56,14 @@ ipcMain.handle('archivo:guardar-como', async (_evento, sugerido: string, texto: 
   return (await escribir(ruta, texto)) ? ruta : null
 })
 
+ipcMain.handle('imagen:elegir', async () => {
+  const resultado = await dialog.showOpenDialog(ventana, {
+    properties: ['openFile'],
+    filters: [{ name: 'Imágenes', extensions: ['png', 'jpg', 'jpeg', 'gif', 'svg', 'webp'] }]
+  })
+  return resultado.canceled ? null : resultado.filePaths[0]
+})
+
 ipcMain.handle('preguntar', async (_evento, mensaje: string, detalle: string, botones: string[]) => {
   const resultado = await dialog.showMessageBox(ventana, {
     type: 'warning',
@@ -100,6 +108,9 @@ function crearVentana(): void {
       nodeIntegration: false
     }
   })
+
+  // Sin red: nada de lo que haya en un documento abre otra ventana (REQ-005 PROB-02).
+  ventana.webContents.setWindowOpenHandler(() => ({ action: 'deny' }))
 
   // El renderer decide si se puede cerrar (cambios sin guardar) y responde con 'cerrar'.
   ventana.on('close', (evento) => {

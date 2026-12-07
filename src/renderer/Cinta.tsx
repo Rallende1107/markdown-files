@@ -1,7 +1,11 @@
 import { useEditorState, type Editor } from '@tiptap/react'
 import { ChevronDown } from 'lucide-react'
+import { useEffect, useState, type MouseEvent } from 'react'
 import { BotonCinta, type EstadoDeControl } from './BotonCinta'
 import { controlesDe, type Bloque, type Control, type Estilo, type Grupo } from './cintaInicio'
+import { aplicarVinculo, insertarTabla, quitarVinculo, vinculoActual, type Vinculo } from './cintaInsertar'
+import { DialogoVinculo } from './DialogoVinculo'
+import { MenuTabla } from './MenuTabla'
 
 /** Estado de un control según dónde está el cursor (REQ-004, CAMBIO-02). */
 export function estadoDe(control: Control | Estilo, editor: Editor): EstadoDeControl {
@@ -12,15 +16,21 @@ export function estadoDe(control: Control | Estilo, editor: Editor): EstadoDeCon
   }
 }
 
-type Props = { editor: Editor; estados: Record<string, EstadoDeControl> }
+type Props = {
+  editor: Editor
+  estados: Record<string, EstadoDeControl>
+  alAbrir: (control: Control, boton: HTMLElement) => void
+}
 
-function BloqueCinta({ bloque, editor, estados }: Props & { bloque: Bloque }) {
+function BloqueCinta({ bloque, editor, estados, alAbrir }: Props & { bloque: Bloque }) {
   const boton = (control: Control, grande?: boolean) => (
     <BotonCinta
       key={control.id}
       control={control}
-      estado={estados[control.id]}
-      alPulsar={() => control.accion?.(editor)}
+      estado={estados[control.id] ?? estadoDe(control, editor)}
+      alPulsar={(evento: MouseEvent<HTMLButtonElement>) =>
+        control.abre ? alAbrir(control, evento.currentTarget) : control.accion?.(editor)
+      }
       grande={grande}
     />
   )
@@ -68,20 +78,66 @@ export function Cinta({ grupos, editor }: { grupos: Grupo[]; editor: Editor }) {
     selector: ({ editor }) =>
       Object.fromEntries(controlesDe(grupos).map((control) => [control.id, estadoDe(control, editor)]))
   })
+  // Lo único que se abre desde la cinta (REQ-005): el menú Tabla, bajo su botón, y el diálogo de vínculo.
+  const [menuTabla, setMenuTabla] = useState<{ left: number; top: number } | null>(null)
+  const [vinculo, setVinculo] = useState<Vinculo | null>(null)
+
+  // Ctrl+K abre el diálogo de vínculo desde cualquier pestaña (REQ-005 D-06).
+  useEffect(() => {
+    const alTeclear = (evento: KeyboardEvent) => {
+      if (!evento.ctrlKey || evento.altKey || evento.shiftKey || evento.key.toLowerCase() !== 'k') return
+      evento.preventDefault()
+      setVinculo((abierto) => abierto ?? vinculoActual(editor))
+    }
+    window.addEventListener('keydown', alTeclear)
+    return () => window.removeEventListener('keydown', alTeclear)
+  }, [editor])
+
+  function alAbrir(control: Control, boton: HTMLElement): void {
+    if (control.abre === 'vinculo') return setVinculo(vinculoActual(editor))
+    const { left, bottom } = boton.getBoundingClientRect()
+    setMenuTabla({ left, top: bottom })
+  }
+
+  function cerrarVinculo(accion?: () => void): void {
+    setVinculo(null)
+    if (accion) accion()
+    else editor.commands.focus()
+  }
 
   return (
-    // preventDefault en mousedown: pulsar un botón no le quita el foco ni la selección a la hoja.
-    <div className="cinta" onMouseDown={(evento) => evento.preventDefault()}>
-      {grupos.map((grupo) => (
-        <section key={grupo.nombre} className="cinta-grupo">
-          <div className="cinta-grupo-cuerpo">
-            {grupo.bloques.map((bloque, i) => (
-              <BloqueCinta key={i} bloque={bloque} editor={editor} estados={estados} />
-            ))}
-          </div>
-          <div className="cinta-grupo-nombre">{grupo.nombre}</div>
-        </section>
-      ))}
-    </div>
+    <>
+      {/* preventDefault en mousedown: pulsar un botón no le quita el foco ni la selección a la hoja. */}
+      <div className="cinta" onMouseDown={(evento) => evento.preventDefault()}>
+        {grupos.map((grupo) => (
+          <section key={grupo.nombre} className="cinta-grupo">
+            <div className="cinta-grupo-cuerpo">
+              {grupo.bloques.map((bloque, i) => (
+                <BloqueCinta key={i} bloque={bloque} editor={editor} estados={estados} alAbrir={alAbrir} />
+              ))}
+            </div>
+            <div className="cinta-grupo-nombre">{grupo.nombre}</div>
+          </section>
+        ))}
+      </div>
+      {menuTabla && (
+        <MenuTabla
+          posicion={menuTabla}
+          alCerrar={() => setMenuTabla(null)}
+          alElegir={(columnas, filas) => {
+            setMenuTabla(null)
+            insertarTabla(editor, columnas, filas)
+          }}
+        />
+      )}
+      {vinculo && (
+        <DialogoVinculo
+          inicial={vinculo}
+          alAceptar={(texto, direccion) => cerrarVinculo(() => aplicarVinculo(editor, texto, direccion, vinculo.texto))}
+          alQuitar={() => cerrarVinculo(() => quitarVinculo(editor))}
+          alCancelar={() => cerrarVinculo()}
+        />
+      )}
+    </>
   )
 }

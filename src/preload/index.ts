@@ -13,6 +13,8 @@ const archivos = {
   /** Diálogo Guardar como. Devuelve la ruta final o `null`. */
   guardarComo: (sugerido: string, texto: string): Promise<string | null> =>
     ipcRenderer.invoke('archivo:guardar-como', sugerido, texto),
+  /** Diálogo para elegir una imagen del equipo. Devuelve su ruta o `null` (REQ-005). */
+  elegirImagen: (): Promise<string | null> => ipcRenderer.invoke('imagen:elegir'),
   /** Diálogo de pregunta. Devuelve el índice del botón; el último botón es el de cancelar. */
   preguntar: (mensaje: string, detalle: string, botones: string[]): Promise<number> =>
     ipcRenderer.invoke('preguntar', mensaje, detalle, botones),
