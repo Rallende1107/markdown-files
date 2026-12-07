@@ -305,6 +305,15 @@ button {
   margin: 0 0 8pt;
 }
 
+/* Mostrar todo (REQ-016): ¶ y ↵ en gris; no se pueden seleccionar ni copiar */
+.hoja .ProseMirror .marca-de-formato {
+  color: var(--color-text-placeholder);
+  font-weight: normal;
+  font-style: normal;
+  user-select: none;
+  pointer-events: none;
+}
+
 /* ---------- Barra de estado (SPEC L52, L4133) ---------- */
 
 .barra-estado {

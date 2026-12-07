@@ -31,10 +31,8 @@ test('cintaDeInicioTieneSusSieteGruposEnOrden', () => {
 test('soloQuedaDeshabilitadoElControlConReqPendiente', () => {
   const deshabilitados = CONTROLES.filter((control) => control.deshabilitado).map((control) => control.id)
 
-  expect(deshabilitados.sort()).toEqual(
-    // REQ-008 D-02: hasta REQ-016
-    ['mostrar-todo']
-  )
+  // REQ-008 D-02: con REQ-016 ya no queda ninguno esperando su REQ
+  expect(deshabilitados).toEqual([])
   expect(CONTROLES).toHaveLength(24 + 5) // 24 controles y 5 estilos
 })
 

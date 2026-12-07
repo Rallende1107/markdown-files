@@ -3,6 +3,7 @@
 // Nombres según SPEC.md L1258–1330. Esta lista es el catálogo de comandos: no hay otro registro.
 import type { Editor } from '@tiptap/core'
 import { GRUPO_INSERTAR } from './cintaInsertar'
+import { alternarMarcas, marcasVisibles } from './marcas'
 import { ordenar, puedeOrdenar } from './ordenar'
 import { alternarTema, temaActual } from './tema'
 import {
@@ -123,7 +124,8 @@ export const CINTA_INICIO: Grupo[] = [
             { id: 'disminuir-sangria', nombre: 'Disminuir sangría', icono: IndentDecrease, ...sangria('liftListItem') },
             { id: 'aumentar-sangria', nombre: 'Aumentar sangría', icono: IndentIncrease, ...sangria('sinkListItem') },
             { id: 'ordenar', nombre: 'Ordenar', icono: ArrowDownAZ, accion: (e) => ordenar(e), disponible: puedeOrdenar },
-            { id: 'mostrar-todo', nombre: 'Mostrar todo', icono: Pilcrow, deshabilitado: true },
+            // REQ-016: solo de vista; no cambia el documento.
+            { id: 'mostrar-todo', nombre: 'Mostrar todo', atajo: 'Ctrl+Mayús+8', icono: Pilcrow, accion: alternarMarcas, activo: marcasVisibles },
             // REQ-004 D-04: en Word la línea horizontal está dentro del menú de Bordes; aquí es su acción directa.
             { id: 'bordes', nombre: 'Línea horizontal', icono: Grid2x2, accion: (e) => e.chain().focus().setHorizontalRule().run() }
           ]

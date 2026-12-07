@@ -6,6 +6,7 @@ import { BotonCinta, type EstadoDeControl } from './BotonCinta'
 import { controlesDe, type Bloque, type Control, type Estilo, type Grupo } from './cintaInicio'
 import { aplicarVinculo, insertarTabla, quitarVinculo, vinculoActual, type Vinculo } from './cintaInsertar'
 import { DialogoVinculo } from './DialogoVinculo'
+import { alternarMarcas } from './marcas'
 import { cambiarMayusculas, MODOS_DE_MAYUSCULAS } from './mayusculas'
 import { MenuTabla } from './MenuTabla'
 import { useTema } from './tema'
@@ -88,8 +89,13 @@ export function Cinta(props: { grupos: Grupo[]; editor: Editor; contraida: boole
   const [buscar, setBuscar] = useState<'buscar' | 'reemplazar' | null>(null)
 
   // Ctrl+K abre el diálogo de vínculo (REQ-005 D-06); Ctrl+F y Ctrl+H, la barra de buscar (REQ-012 D-02).
+  // Ctrl+Mayús+8 (el «Ctrl+(» de la SPEC en teclado español) alterna Mostrar todo (REQ-016 D-02).
   useEffect(() => {
     const alTeclear = (evento: KeyboardEvent) => {
+      if (evento.ctrlKey && evento.shiftKey && !evento.altKey && evento.code === 'Digit8') {
+        evento.preventDefault()
+        return alternarMarcas(editor)
+      }
       if (!evento.ctrlKey || evento.altKey || evento.shiftKey) return
       const tecla = evento.key.toLowerCase()
       if (tecla !== 'k' && tecla !== 'f' && tecla !== 'h') return
