@@ -25,6 +25,7 @@ src/renderer/          interfaz React: un archivo por región (BarraTitulo, Fila
                        documento.ts: archivo abierto y comandos Nuevo, Abrir, Guardar, Guardar como
                        cintaInicio.ts, cintaInsertar.ts: controles de cada cinta y lo que hace cada uno
                        MenuTabla.tsx, DialogoVinculo.tsx: cuadrícula de tabla y diálogo de vínculo
+                       zoom.ts: zoom de la hoja y sus atajos (barra de estado)
                        tabla.ts, MenuContextualTabla.tsx: comandos para editar una tabla y su menú (clic derecho)
                        tokens.css (generado) y app.css
 ```
@@ -36,8 +37,8 @@ nunca escritos a mano.
 
 | Ítem | Estado |
 |------|--------|
-| REQ implementados | REQ-001 (fundaciones), REQ-002 (ventana principal), REQ-003 (archivo), REQ-004 (formato desde Inicio), REQ-005 (insertar tabla, imagen y vínculo), REQ-006 (edición de tabla), REQ-007 (tablas compactas al guardar) |
-| Interfaz | Barra de título, pestañas, cinta de Inicio, hoja editable y barra de estado. Abre, muestra y guarda `.md` (menú Archivo, Ctrl+N/O/S). La cinta de Inicio da formato (negrita, cursiva, subrayado, tachado, listas, sangría, títulos, cita, línea horizontal); sin menús desplegables. La pestaña Insertar trae Tabla (cuadrícula), Imágenes (desde el equipo) y Vínculo (diálogo, Ctrl+K). Clic derecho sobre una tabla: insertar y eliminar filas y columnas, eliminar tabla |
-| Tests | 57/57 |
-| Markdown | CommonMark + GFM; ver `../03_contratos/dialecto_markdown_v1.2.md` y `mapeo_comando_markdown_v1.2.md`. HTML incrustado y notas al pie no se conservan (se avisa al abrir) |
+| REQ implementados | REQ-001 (fundaciones), REQ-002 (ventana principal), REQ-003 (archivo), REQ-004 (formato desde Inicio), REQ-005 (insertar tabla, imagen y vínculo), REQ-006 (edición de tabla), REQ-007 (tablas compactas al guardar), REQ-010 (recuento de palabras y zoom) |
+| Interfaz | Barra de título, pestañas, cinta de Inicio, hoja editable y barra de estado. Abre, muestra y guarda `.md` (menú Archivo, Ctrl+N/O/S). La cinta de Inicio da formato (negrita, cursiva, subrayado, tachado, listas, sangría, títulos, cita, línea horizontal); sin menús desplegables. La pestaña Insertar trae Tabla (cuadrícula), Imágenes (desde el equipo) y Vínculo (diálogo, Ctrl+K). Clic derecho sobre una tabla: insertar y eliminar filas y columnas, eliminar tabla. Barra de estado con recuento de palabras y zoom de 10 a 500 % (botones, deslizador, Ctrl +, Ctrl -, Ctrl+0, Ctrl + rueda) |
+| Tests | 61/61 |
+| Markdown | CommonMark + GFM; ver `../03_contratos/dialecto_markdown_v1.2.md` y `mapeo_comando_markdown_v1.3.md`. HTML incrustado y notas al pie no se conservan (se avisa al abrir) |
 | Ejecutable | Portable x64, 108 MB, sin icono propio ni firma |
