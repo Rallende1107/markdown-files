@@ -100,7 +100,7 @@ export const CINTA_INICIO: Grupo[] = [
             { id: 'tachado', nombre: 'Tachado', icono: Strikethrough, accion: (e) => e.chain().focus().toggleStrike().run(), activo: (e) => e.isActive('strike') }
           ],
           [
-            { id: 'borrar-formato', nombre: 'Borrar formato', icono: RemoveFormatting, accion: (e) => e.chain().focus().unsetAllMarks().run() },
+            { id: 'borrar-formato', nombre: 'Borrar formato', icono: RemoveFormatting, accion: (e) => e.chain().focus().unsetAllMarks().clearNodes().run() },
             { id: 'mayusculas', nombre: 'Cambiar mayúsculas y minúsculas', icono: CaseSensitive, flecha: true, abre: 'mayusculas', disponible: haySeleccion }
           ]
         ]

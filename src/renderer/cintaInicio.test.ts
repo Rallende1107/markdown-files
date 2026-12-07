@@ -65,6 +65,35 @@ test('borrarFormatoQuitaLasMarcas', () => {
   expect(pulsar(editorCon('**a** *b* ~~c~~ `d` [e](https://example.com)'), 'borrar-formato')).toBe('a b c d e\n')
 })
 
+// REQ-018: borrar formato deja también los bloques como párrafo normal.
+test('borrarFormatoPasaTituloYCitaAParrafo', () => {
+  expect(pulsar(editorCon('# **uno**\n\n> dos'), 'borrar-formato')).toBe('uno\n\ndos\n')
+})
+
+test('borrarFormatoDeshaceLasListas', () => {
+  expect(pulsar(editorCon('- uno\n- dos'), 'borrar-formato')).toBe('uno\n\ndos\n')
+  expect(pulsar(editorCon('1. uno\n2. dos'), 'borrar-formato')).toBe('uno\n\ndos\n')
+  expect(pulsar(editorCon('- [ ] uno\n- [x] dos'), 'borrar-formato')).toBe('uno\n\ndos\n')
+  expect(pulsar(editorCon('- uno\n  - dos'), 'borrar-formato')).toBe('uno\n\ndos\n') // anidada
+})
+
+test('borrarFormatoPasaBloqueDeCodigoAParrafo', () => {
+  expect(pulsar(editorCon('```\nhola\n```'), 'borrar-formato')).toBe('hola\n')
+})
+
+test('borrarFormatoNoTocaLaTabla', () => {
+  const tabla = '| a | b |\n| --- | --- |\n| c | d |\n'
+  expect(pulsar(editorCon('# uno\n\n| **a** | b |\n| --- | --- |\n| c | d |\n\n![foto](foto.png)\n\n---\n\n> dos'), 'borrar-formato')).toBe(
+    `uno\n\n${tabla}\n![foto](foto.png)\n\n---\n\ndos\n`
+  )
+})
+
+test('borrarFormatoSinSeleccionActuaSobreElBloqueDelCursor', () => {
+  const editor = editorCon('> uno\n\n# dos')
+  editor.commands.setTextSelection(3) // cursor en «uno», sin selección
+  expect(pulsar(editor, 'borrar-formato')).toBe('uno\n\n# dos\n')
+})
+
 test('vinetasYNumeracionGeneranListas', () => {
   expect(pulsar(editorCon('uno\n\ndos'), 'vinetas')).toBe('- uno\n- dos\n')
   expect(pulsar(editorCon('uno\n\ndos'), 'numeracion')).toBe('1. uno\n2. dos\n')
