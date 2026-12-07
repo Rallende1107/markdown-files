@@ -692,3 +692,91 @@ button {
 .cinta-contraer:hover {
   background: var(--color-state-hover);
 }
+
+/* ---------- Buscar y reemplazar (REQ-012). Extensión declarada respecto de la SPEC (D-01) ---------- */
+
+/* Barra arriba a la derecha de la hoja, bajo la cinta */
+.barra-buscar {
+  position: fixed;
+  top: calc(var(--size-titlebarHeight) + var(--size-tabRowHeight) + var(--size-ribbonHeight) + var(--spacing-sm));
+  right: calc(var(--spacing-xl) + var(--spacing-sm));
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-sm);
+  background: var(--color-background-menu);
+  border: var(--border-width) solid var(--color-border-separator);
+  border-radius: var(--radius-menu);
+  box-shadow: 0 4px 12px rgb(0 0 0 / 18%); /* sombra no medida en la SPEC (L4273) */
+}
+
+.barra-buscar.con-cinta-contraida {
+  top: calc(var(--size-titlebarHeight) + var(--size-tabRowHeight) + var(--spacing-sm));
+}
+
+.barra-buscar-fila {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+.barra-buscar input {
+  width: 200px; /* ancho del campo; sin token */
+  height: var(--size-comboHeight);
+  padding: 0 var(--spacing-xs);
+  box-sizing: border-box;
+  font: inherit;
+  color: inherit;
+  background: var(--color-dialog-field);
+  border: var(--border-width) solid var(--color-border-default);
+  user-select: text;
+}
+
+.barra-buscar input:focus {
+  outline: none;
+  border-color: var(--color-dialog-accent);
+}
+
+.barra-buscar-total {
+  min-width: 3ch;
+  padding: 0 var(--spacing-xs);
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+}
+
+.barra-buscar button {
+  display: grid;
+  place-items: center;
+  min-width: var(--size-comboHeight);
+  height: var(--size-comboHeight);
+  border-radius: var(--radius-control);
+}
+
+.barra-buscar button.con-texto {
+  padding: 0 var(--spacing-sm);
+  background: var(--color-dialog-button);
+  border: var(--border-width) solid var(--color-dialog-buttonBorder);
+}
+
+.barra-buscar button svg {
+  width: var(--size-iconSmall);
+  height: var(--size-iconSmall);
+}
+
+.barra-buscar button:hover:enabled {
+  background: var(--color-state-hover);
+}
+
+.barra-buscar button:disabled {
+  color: var(--color-text-disabled);
+}
+
+/* Coincidencias en la hoja: clases de la librería prosemirror-search */
+.hoja .ProseMirror-search-match {
+  background: var(--color-state-selectedStrong);
+}
+
+.hoja .ProseMirror-active-search-match {
+  outline: var(--border-focusWidth) solid var(--color-accent-default);
+}

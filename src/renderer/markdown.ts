@@ -1,5 +1,6 @@
 // Conversión entre el texto de un archivo .md y el documento del editor (REQ-003, CAMBIO-01).
 // Sin interfaz: se prueba directamente en markdown.test.ts.
+import { Buscar } from './buscar'
 import { mergeAttributes, type JSONContent } from '@tiptap/core'
 import Image from '@tiptap/extension-image'
 import { TaskItem, TaskList } from '@tiptap/extension-list'
@@ -102,7 +103,7 @@ const Tabla = Table.extend({
 })
 
 // El clic en un vínculo solo coloca el cursor: la aplicación no abre páginas (REQ-005 PROB-02).
-export const EXTENSIONES = [StarterKit.configure({ link: { openOnClick: false } }), TableKit.configure({ table: false }), Tabla, TaskList, TaskItem.configure({ nested: true }), Imagen]
+export const EXTENSIONES = [StarterKit.configure({ link: { openOnClick: false } }), TableKit.configure({ table: false }), Tabla, TaskList, TaskItem.configure({ nested: true }), Imagen, Buscar]
 
 const gestor = new MarkdownManager({ extensions: EXTENSIONES })
 
