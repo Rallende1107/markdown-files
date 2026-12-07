@@ -39,7 +39,9 @@ export function useDocumento(editor: Editor): { ruta: string | null } & Comandos
   // En refs para que los comandos lean siempre el valor actual.
   const rutaActual = useRef<string | null>(null)
   const envoltura = useRef<Envoltura>(ENVOLTURA_NUEVA)
-  const modificado = useRef(false)
+  // Markdown tal como quedó al abrir o guardar por última vez. Hay cambios sin guardar si el actual difiere:
+  // así no cuentan los ajustes internos del editor ni lo que se deshizo.
+  const guardado = useRef('')
 
   function fijarRuta(nueva: string | null): void {
     rutaActual.current = nueva
@@ -57,7 +59,7 @@ export function useDocumento(editor: Editor): { ruta: string | null } & Comandos
     editor.view.updateState(
       EditorState.create({ doc: editor.state.doc, schema: editor.schema, plugins: editor.state.plugins })
     )
-    modificado.current = false
+    guardado.current = textoActual()
     editor.commands.focus('start')
   }
 
@@ -67,23 +69,25 @@ export function useDocumento(editor: Editor): { ruta: string | null } & Comandos
 
   async function guardarComo(): Promise<boolean> {
     const sugerido = rutaActual.current ?? `${SIN_NOMBRE}.md`
-    const nuevaRuta = await window.archivos?.guardarComo(sugerido, textoActual())
+    const texto = textoActual()
+    const nuevaRuta = await window.archivos?.guardarComo(sugerido, texto)
     if (!nuevaRuta) return false
     fijarRuta(nuevaRuta)
-    modificado.current = false
+    guardado.current = texto
     return true
   }
 
   async function guardar(): Promise<boolean> {
     if (!rutaActual.current) return guardarComo()
-    const guardado = (await window.archivos?.guardar(rutaActual.current, textoActual())) ?? false
-    if (guardado) modificado.current = false
-    return guardado
+    const texto = textoActual()
+    const escrito = (await window.archivos?.guardar(rutaActual.current, texto)) ?? false
+    if (escrito) guardado.current = texto
+    return escrito
   }
 
   /** Pregunta por los cambios sin guardar. `false` = el usuario canceló. */
   async function puedeDescartar(): Promise<boolean> {
-    if (!modificado.current || !window.archivos) return true
+    if (textoActual() === guardado.current || !window.archivos) return true
     const respuesta = await window.archivos.preguntar(
       `¿Quieres guardar los cambios en ${nombreDe(rutaActual.current)}?`,
       'Si no los guardas, se perderán.',
@@ -121,11 +125,6 @@ export function useDocumento(editor: Editor): { ruta: string | null } & Comandos
   useEffect(() => {
     document.title = tituloDeVentana(null)
 
-    const alEditar = () => {
-      modificado.current = true
-    }
-    editor.on('update', alEditar)
-
     // Atajos internacionales (REQ-003 D-03).
     const alTeclear = (evento: KeyboardEvent) => {
       if (!evento.ctrlKey || evento.altKey) return
@@ -153,7 +152,6 @@ export function useDocumento(editor: Editor): { ruta: string | null } & Comandos
     })
 
     return () => {
-      editor.off('update', alEditar)
       window.removeEventListener('keydown', alTeclear)
     }
   }, [editor])

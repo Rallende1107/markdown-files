@@ -70,6 +70,12 @@ ipcMain.handle('preguntar', async (_evento, mensaje: string, detalle: string, bo
   return resultado.response
 })
 
+ipcMain.on('edicion', (_evento, operacion: 'cut' | 'copy' | 'paste') => {
+  if (operacion === 'cut') ventana.webContents.cut()
+  else if (operacion === 'copy') ventana.webContents.copy()
+  else if (operacion === 'paste') ventana.webContents.paste()
+})
+
 ipcMain.on('cerrar', () => {
   cierreConfirmado = true
   ventana.close()

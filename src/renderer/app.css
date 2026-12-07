@@ -214,8 +214,14 @@ button {
 
 .boton-cinta:hover:enabled,
 .estilo:hover:enabled,
-.galeria-expandir:hover {
+.galeria-expandir:hover:enabled {
   background: var(--color-state-hover);
+}
+
+.boton-cinta.activo {
+  background: var(--color-state-selected);
+  outline: var(--border-width) solid var(--color-state-selectedBorder);
+  outline-offset: calc(var(--border-width) * -1);
 }
 
 .boton-cinta:disabled,
@@ -277,13 +283,19 @@ button {
   font-size: 19px;
 }
 
-.estilo-titulo-1:enabled,
-.estilo-titulo-2:enabled {
+.estilo-titulo-3 {
+  font-size: 17px;
+}
+
+.estilo-titulo-1,
+.estilo-titulo-2,
+.estilo-titulo-3 {
   color: var(--color-accent-text); /* el color de título del tema de Word no está en los tokens */
 }
 
-.estilo-titulo {
-  font-size: 32px;
+.estilo-cita {
+  font-style: italic;
+  color: var(--color-text-secondary);
 }
 
 .galeria-expandir {
