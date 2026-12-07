@@ -8,11 +8,13 @@ import { CINTA_INSERTAR } from './cintaInsertar'
 import { nombreDe, useDocumento } from './documento'
 import { FilaPestanas, type Pestana } from './FilaPestanas'
 import { EXTENSIONES } from './markdown'
+import { MenuContextualTabla, puntoDeMenuDeTabla, type Punto } from './MenuContextualTabla'
 
 export function App() {
   const editor = useEditor({ extensions: EXTENSIONES, autofocus: true })
   const documento = useDocumento(editor)
   const [pestana, setPestana] = useState<Pestana>('Inicio')
+  const [menuDeTabla, setMenuDeTabla] = useState<Punto | null>(null)
 
   return (
     <>
@@ -28,9 +30,19 @@ export function App() {
         ]}
       />
       <Cinta grupos={pestana === 'Insertar' ? CINTA_INSERTAR : CINTA_INICIO} editor={editor} />
-      <main className="lienzo">
+      <main
+        className="lienzo"
+        // Clic derecho sobre una tabla: menú para editarla (REQ-006).
+        onContextMenu={(evento) => {
+          const punto = puntoDeMenuDeTabla(editor, evento)
+          if (!punto) return
+          evento.preventDefault()
+          setMenuDeTabla(punto)
+        }}
+      >
         <EditorContent editor={editor} className="hoja" />
       </main>
+      {menuDeTabla && <MenuContextualTabla editor={editor} punto={menuDeTabla} alCerrar={() => setMenuDeTabla(null)} />}
       <BarraEstado />
     </>
   )
