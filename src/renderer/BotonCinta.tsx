@@ -1,8 +1,15 @@
 import { ChevronDown } from 'lucide-react'
 import type { MouseEvent } from 'react'
+import { atajoDe } from './atajos'
 import type { Control } from './cintaInicio'
 
 export type EstadoDeControl = { activo: boolean; deshabilitado: boolean }
+
+/** Información del botón con el atajo vigente (REQ-021), p. ej. «Negrita (Ctrl+B)». */
+export function conAtajo(id: string, nombre: string): string {
+  const atajo = atajoDe(id)
+  return atajo ? `${nombre} (${atajo})` : nombre
+}
 
 export function BotonCinta(props: {
   control: Control
@@ -18,7 +25,7 @@ export function BotonCinta(props: {
     <button
       className={clases}
       disabled={estado.deshabilitado}
-      title={control.atajo ? `${control.nombre} (${control.atajo})` : control.nombre}
+      title={conAtajo(control.id, control.nombre)}
       aria-label={control.nombre}
       aria-pressed={control.activo ? estado.activo : undefined}
       onClick={props.alPulsar}

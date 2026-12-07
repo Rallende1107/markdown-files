@@ -666,6 +666,119 @@ button {
   margin-right: auto;
 }
 
+/* ---------- Opciones (REQ-021): marco de «Opciones de Word» (SPEC L3954, 40-opciones-01-general.png) ---------- */
+
+.opciones {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  width: var(--size-optionsDialog-width);
+  height: var(--size-optionsDialog-height);
+  max-width: 95vw;
+  max-height: 95vh;
+  padding: 0 var(--spacing-md) var(--spacing-md);
+  box-sizing: border-box;
+  background: var(--color-dialog-background);
+  color: var(--color-dialog-text);
+  border: var(--border-width) solid var(--color-border-default);
+  border-radius: var(--radius-dialog);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 25%); /* sombra no medida en la SPEC (L4273), como el diálogo de vínculo */
+  overflow: hidden;
+}
+
+.opciones .dialogo-titulo {
+  margin: 0 calc(var(--spacing-md) * -1);
+}
+
+.opciones-cuerpo {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  border: var(--border-width) solid var(--color-border-separator);
+}
+
+.opciones-categorias {
+  display: flex;
+  flex-direction: column;
+  width: 235px; /* SPEC L3954: lista de categorías de 235 px; sin token */
+  padding: var(--spacing-xs) 0;
+  background: var(--color-dialog-optionsSidebar);
+  border-right: var(--border-width) solid var(--color-border-separator);
+}
+
+.opciones-categorias button {
+  height: var(--size-optionsCategoryRowHeight);
+  padding: 0 var(--spacing-md);
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: var(--border-width) solid transparent;
+}
+
+.opciones-categorias button.seleccionada {
+  background: var(--color-dialog-optionsSelected);
+  border-color: var(--color-border-focus);
+}
+
+.opciones-contenido {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--spacing-md) var(--spacing-lg);
+  background: var(--color-dialog-optionsContent);
+}
+
+.tabla-atajos {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tabla-atajos th {
+  padding: var(--spacing-xs);
+  text-align: left;
+  font-weight: 600;
+  border-bottom: var(--border-width) solid var(--color-border-separator);
+}
+
+.tabla-atajos td {
+  padding: 2px var(--spacing-xs);
+}
+
+.tabla-atajos tr.fijo td:first-child {
+  color: var(--color-text-disabled);
+}
+
+.tabla-atajos button {
+  height: var(--size-dialogButton-height);
+  padding: 0 var(--spacing-sm);
+  font: inherit;
+  color: inherit;
+  background: var(--color-dialog-button);
+  border: var(--border-width) solid var(--color-dialog-buttonBorder);
+  border-radius: var(--radius-control);
+}
+
+.tabla-atajos button.atajo {
+  min-width: 180px; /* cabe «Presione la combinación…»; sin token */
+  text-align: left;
+  background: var(--color-dialog-field);
+}
+
+.tabla-atajos button.atajo.editando {
+  border-color: var(--color-dialog-accent);
+  outline: none;
+}
+
+.tabla-atajos button:disabled {
+  color: var(--color-text-disabled);
+}
+
+.opciones-aviso {
+  margin-right: auto;
+  align-self: center;
+  color: var(--color-text-secondary);
+}
+
 /* ---------- Menú contextual de tabla (REQ-006). Extensión declarada respecto de la SPEC ---------- */
 
 .menu-contextual {

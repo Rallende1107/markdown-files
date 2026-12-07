@@ -1,6 +1,8 @@
 import { EditorContent, useEditor } from '@tiptap/react'
 import { useState } from 'react'
+import { atajoDe, useAcciones, useAtajos, useTeclado } from './atajos'
 import { BarraEstado } from './BarraEstado'
+import { Opciones } from './Opciones'
 import { BarraTitulo } from './BarraTitulo'
 import { Cinta } from './Cinta'
 import { CINTA_INICIO } from './cintaInicio'
@@ -19,6 +21,16 @@ export function App() {
   // REQ-011: la cinta empieza desplegada y no se recuerda entre sesiones (D-03).
   const [cintaContraida, setCintaContraida] = useState(false)
   const [menuDeTabla, setMenuDeTabla] = useState<Punto | null>(null)
+  const [opciones, setOpciones] = useState(false)
+  // REQ-021: un solo manejador de teclado y una sola tabla de atajos.
+  useTeclado(editor)
+  useAtajos() // el menú Archivo muestra los atajos vigentes
+  useAcciones({
+    nuevo: () => void documento.nuevo(),
+    abrir: () => void documento.abrir(),
+    guardar: () => void documento.guardar(),
+    'guardar-como': () => void documento.guardarComo()
+  })
 
   return (
     <>
@@ -27,10 +39,12 @@ export function App() {
         contraida={cintaContraida}
         alContraer={setCintaContraida}
         menuArchivo={[
-          { texto: 'Nuevo', atajo: 'Ctrl+N', accion: documento.nuevo },
-          { texto: 'Abrir', atajo: 'Ctrl+O', accion: documento.abrir },
-          { texto: 'Guardar', atajo: 'Ctrl+S', accion: documento.guardar },
-          { texto: 'Guardar como', atajo: 'Ctrl+Mayús+S', accion: documento.guardarComo }
+          { texto: 'Nuevo', atajo: atajoDe('nuevo'), accion: documento.nuevo },
+          { texto: 'Abrir', atajo: atajoDe('abrir'), accion: documento.abrir },
+          { texto: 'Guardar', atajo: atajoDe('guardar'), accion: documento.guardar },
+          { texto: 'Guardar como', atajo: atajoDe('guardar-como'), accion: documento.guardarComo },
+          // REQ-021 CAMBIO-01: al final del menú, como en Word (SPEC L141).
+          { texto: 'Opciones', atajo: '', accion: () => setOpciones(true) }
         ]}
       />
       <Cinta
@@ -68,6 +82,14 @@ export function App() {
       </main>
       {menuDeTabla && <MenuContextualTabla editor={editor} punto={menuDeTabla} alCerrar={() => setMenuDeTabla(null)} />}
       <BarraEstado editor={editor} zoom={zoom} alCambiarZoom={setZoom} />
+      {opciones && (
+        <Opciones
+          alCerrar={() => {
+            setOpciones(false)
+            editor.commands.focus()
+          }}
+        />
+      )}
     </>
   )
 }
