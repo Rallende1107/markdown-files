@@ -648,3 +648,26 @@ button {
 .dialogo-quitar {
   margin-right: auto;
 }
+
+/* ---------- Menú contextual de tabla (REQ-006). Extensión declarada respecto de la SPEC ---------- */
+
+.menu-contextual {
+  position: fixed;
+  top: auto; /* la posición la da el punto del clic */
+  left: auto;
+}
+
+/* separador de 1 px entre insertar y eliminar (SPEC L4206) */
+.menu button.con-separador {
+  position: relative;
+  margin-top: calc(var(--spacing-xs) * 2 + var(--border-width));
+}
+
+.menu button.con-separador::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc((var(--spacing-xs) + var(--border-width)) * -1);
+  border-top: var(--border-width) solid var(--color-border-separator);
+}
