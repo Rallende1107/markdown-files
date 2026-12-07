@@ -357,3 +357,171 @@ button {
   height: var(--border-width);
   background: var(--color-text-secondary);
 }
+
+/* ---------- Menú desplegable (SPEC L4206) ---------- */
+
+.fila-pestanas {
+  position: relative;
+}
+
+.menu-fondo {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+}
+
+.menu {
+  position: absolute;
+  top: 100%;
+  left: var(--spacing-xs);
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  min-width: 240px; /* ancho de menú; sin token */
+  padding: var(--spacing-xs);
+  background: var(--color-background-menu);
+  border: var(--border-width) solid var(--color-border-separator);
+  border-radius: var(--radius-menu);
+  box-shadow: 0 4px 12px rgb(0 0 0 / 18%); /* sombra no medida en la SPEC (L4273) */
+}
+
+.menu button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--spacing-xl);
+  height: var(--size-menuItemHeight);
+  padding: 0 var(--spacing-md);
+  border-radius: var(--radius-control);
+  text-align: left;
+}
+
+.menu button:hover,
+.menu button:focus-visible {
+  background: var(--color-state-hover);
+  outline: none;
+}
+
+.menu-atajo {
+  color: var(--color-text-secondary);
+}
+
+.acceso-rapido button:disabled {
+  opacity: 0.5; /* deshabilitado sobre color de marca; no medido en la SPEC */
+}
+
+/* ---------- Contenido de la hoja: lo que puede traer un .md (REQ-003, CAMBIO-01) ---------- */
+/* Estilos mínimos para que sea legible; el ajuste fino contra Word es del REQ de formato. */
+
+.hoja .ProseMirror h1,
+.hoja .ProseMirror h2,
+.hoja .ProseMirror h3,
+.hoja .ProseMirror h4,
+.hoja .ProseMirror h5,
+.hoja .ProseMirror h6 {
+  margin: 12pt 0 4pt;
+  font-weight: var(--typography-fontWeight-regular);
+  color: var(--color-accent-text); /* el color de título del tema de Word no está en los tokens */
+  line-height: 1.2;
+}
+
+.hoja .ProseMirror h1 { font-size: 20pt; }
+.hoja .ProseMirror h2 { font-size: 16pt; }
+.hoja .ProseMirror h3 { font-size: 14pt; }
+.hoja .ProseMirror h4,
+.hoja .ProseMirror h5,
+.hoja .ProseMirror h6 { font-size: 12pt; font-style: italic; }
+
+.hoja .ProseMirror > :first-child {
+  margin-top: 0;
+}
+
+.hoja .ProseMirror ul,
+.hoja .ProseMirror ol {
+  margin: 0 0 8pt;
+  padding-left: 1.27cm; /* sangría de lista por defecto de Word (SPEC L428) */
+}
+
+.hoja .ProseMirror li p {
+  margin: 0;
+}
+
+.hoja .ProseMirror ul[data-type='taskList'] {
+  list-style: none;
+  padding-left: 0;
+}
+
+.hoja .ProseMirror ul[data-type='taskList'] > li {
+  display: flex;
+  gap: var(--spacing-sm);
+}
+
+.hoja .ProseMirror ul[data-type='taskList'] > li > div {
+  flex: 1;
+}
+
+.hoja .ProseMirror blockquote {
+  margin: 0 0 8pt;
+  padding-left: var(--spacing-lg);
+  border-left: 3px solid var(--color-border-separator);
+  color: var(--color-text-secondary);
+}
+
+.hoja .ProseMirror code {
+  padding: 0 var(--spacing-xs);
+  background: var(--color-state-hover);
+  border-radius: var(--radius-control);
+  font-family: Consolas, monospace;
+  font-size: 0.9em;
+}
+
+.hoja .ProseMirror pre {
+  margin: 0 0 8pt;
+  padding: var(--spacing-md);
+  background: var(--color-state-hover);
+  border-radius: var(--radius-control);
+  overflow-x: auto;
+}
+
+.hoja .ProseMirror pre code {
+  padding: 0;
+  background: none;
+}
+
+.hoja .ProseMirror table {
+  margin: 0 0 8pt;
+  border-collapse: collapse;
+  width: 100%;
+  table-layout: fixed;
+}
+
+.hoja .ProseMirror th,
+.hoja .ProseMirror td {
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border: var(--border-width) solid var(--color-border-default);
+  vertical-align: top;
+  text-align: left;
+}
+
+.hoja .ProseMirror th {
+  font-weight: var(--typography-fontWeight-semibold);
+}
+
+.hoja .ProseMirror th p,
+.hoja .ProseMirror td p {
+  margin: 0;
+}
+
+.hoja .ProseMirror hr {
+  margin: 12pt 0;
+  border: none;
+  border-top: var(--border-width) solid var(--color-border-default);
+}
+
+.hoja .ProseMirror img {
+  max-width: 100%;
+}
+
+.hoja .ProseMirror a {
+  color: var(--color-text-link);
+}

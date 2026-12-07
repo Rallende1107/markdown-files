@@ -1,10 +1,40 @@
-// REQ-002 D-02: solo estas cuatro. En este REQ el clic no cambia de pestaña.
-const PESTANAS = ['Archivo', 'Inicio', 'Insertar', 'Vista']
+import { useState } from 'react'
+
+// REQ-002 D-02: solo estas cuatro. Insertar y Vista aún no cambian de pestaña.
+const PESTANAS = ['Inicio', 'Insertar', 'Vista']
 const ACTIVA = 'Inicio'
 
-export function FilaPestanas() {
+export type EntradaDeMenu = { texto: string; atajo: string; accion: () => void }
+
+// «Archivo» abre un menú simple hasta que exista la pantalla de Archivo (REQ-003 D-02).
+export function FilaPestanas({ menuArchivo }: { menuArchivo: EntradaDeMenu[] }) {
+  const [abierto, setAbierto] = useState(false)
+
   return (
     <nav className="fila-pestanas">
+      <button className="pestana" aria-haspopup="menu" aria-expanded={abierto} onClick={() => setAbierto(!abierto)}>
+        <span>Archivo</span>
+      </button>
+      {abierto && (
+        <>
+          <div className="menu-fondo" onClick={() => setAbierto(false)} />
+          <div className="menu" role="menu" onKeyDown={(e) => e.key === 'Escape' && setAbierto(false)}>
+            {menuArchivo.map((entrada) => (
+              <button
+                key={entrada.texto}
+                role="menuitem"
+                onClick={() => {
+                  setAbierto(false)
+                  entrada.accion()
+                }}
+              >
+                <span>{entrada.texto}</span>
+                <span className="menu-atajo">{entrada.atajo}</span>
+              </button>
+            ))}
+          </div>
+        </>
+      )}
       {PESTANAS.map((pestana) => (
         <button key={pestana} className={pestana === ACTIVA ? 'pestana activa' : 'pestana'}>
           <span>{pestana}</span>

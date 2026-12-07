@@ -1,8 +1,82 @@
-import { app, BrowserWindow, Menu } from 'electron'
-import { join } from 'node:path'
+import { app, BrowserWindow, dialog, ipcMain, Menu } from 'electron'
+import { readFile, writeFile } from 'node:fs/promises'
+import { join, resolve } from 'node:path'
+import { archivoDeArgumentos, conExtensionMd } from './rutas'
+
+const FILTRO_MARKDOWN = { name: 'Markdown', extensions: ['md', 'markdown'] }
+
+let ventana: BrowserWindow
+let rendererListo = false
+let cierreConfirmado = false
+
+function mensajeDe(error: unknown): string {
+  return error instanceof Error ? error.message : String(error)
+}
+
+async function leer(ruta: string): Promise<{ ruta: string; texto: string } | null> {
+  try {
+    return { ruta, texto: await readFile(ruta, 'utf8') }
+  } catch (error) {
+    dialog.showErrorBox('No se pudo abrir el archivo', `${ruta}\n\n${mensajeDe(error)}`)
+    return null
+  }
+}
+
+async function escribir(ruta: string, texto: string): Promise<boolean> {
+  try {
+    await writeFile(ruta, texto, 'utf8')
+    return true
+  } catch (error) {
+    dialog.showErrorBox('No se pudo guardar el archivo', `${ruta}\n\n${mensajeDe(error)}`)
+    return false
+  }
+}
+
+// Operaciones que el renderer puede pedir (ver src/preload/index.ts). REQ-003 §4.1.
+ipcMain.handle('archivo:inicial', () => {
+  rendererListo = true
+  const ruta = archivoDeArgumentos(process.argv)
+  return ruta ? leer(resolve(ruta)) : null
+})
+
+ipcMain.handle('archivo:abrir', async () => {
+  const resultado = await dialog.showOpenDialog(ventana, {
+    properties: ['openFile'],
+    filters: [FILTRO_MARKDOWN, { name: 'Todos los archivos', extensions: ['*'] }]
+  })
+  return resultado.canceled ? null : leer(resultado.filePaths[0])
+})
+
+ipcMain.handle('archivo:guardar', (_evento, ruta: string, texto: string) => escribir(ruta, texto))
+
+ipcMain.handle('archivo:guardar-como', async (_evento, sugerido: string, texto: string) => {
+  const resultado = await dialog.showSaveDialog(ventana, { defaultPath: sugerido, filters: [FILTRO_MARKDOWN] })
+  if (resultado.canceled || !resultado.filePath) return null
+  const ruta = conExtensionMd(resultado.filePath)
+  return (await escribir(ruta, texto)) ? ruta : null
+})
+
+ipcMain.handle('preguntar', async (_evento, mensaje: string, detalle: string, botones: string[]) => {
+  const resultado = await dialog.showMessageBox(ventana, {
+    type: 'warning',
+    title: 'MD Editor',
+    message: mensaje,
+    detail: detalle,
+    buttons: botones,
+    defaultId: 0,
+    cancelId: botones.length - 1,
+    noLink: true
+  })
+  return resultado.response
+})
+
+ipcMain.on('cerrar', () => {
+  cierreConfirmado = true
+  ventana.close()
+})
 
 function crearVentana(): void {
-  const ventana = new BrowserWindow({
+  ventana = new BrowserWindow({
     width: 1280,
     height: 800,
     title: 'MD Editor',
@@ -18,6 +92,14 @@ function crearVentana(): void {
       preload: join(__dirname, '../preload/index.js'),
       contextIsolation: true,
       nodeIntegration: false
+    }
+  })
+
+  // El renderer decide si se puede cerrar (cambios sin guardar) y responde con 'cerrar'.
+  ventana.on('close', (evento) => {
+    if (rendererListo && !cierreConfirmado) {
+      evento.preventDefault()
+      ventana.webContents.send('quiere-cerrar')
     }
   })
 

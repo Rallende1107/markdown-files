@@ -18,9 +18,11 @@ Specs y reglas de trabajo: `../CLAUDE.md` y `../08_requerimientos/`.
 
 ```
 scripts/tokens.mjs     genera tokens.css
-src/main/              proceso principal: crea la ventana
-src/preload/           puente con el renderer (vacío)
-src/renderer/          interfaz React: un archivo por región (BarraTitulo, FilaPestanas, Cinta, Hoja, BarraEstado)
+src/main/              proceso principal: ventana, diálogos y lectura/escritura de archivos
+src/preload/           puente con el renderer: lo único del sistema que ve la interfaz (window.archivos)
+src/renderer/          interfaz React: un archivo por región (BarraTitulo, FilaPestanas, Cinta, BarraEstado)
+                       markdown.ts: conversión .md <-> documento (sin interfaz)
+                       documento.ts: archivo abierto y comandos Nuevo, Abrir, Guardar, Guardar como
                        cintaInicio.ts: contenido de la cinta de Inicio
                        tokens.css (generado) y app.css
 ```
@@ -32,7 +34,8 @@ nunca escritos a mano.
 
 | Ítem | Estado |
 |------|--------|
-| REQ implementados | REQ-001 (fundaciones), REQ-002 (ventana principal) |
-| Interfaz | Barra de título, pestañas, cinta de Inicio, hoja editable (texto simple) y barra de estado. Solo apariencia: los botones de la cinta aún no actúan; sin abrir/guardar |
-| Tests | 6/6 |
+| REQ implementados | REQ-001 (fundaciones), REQ-002 (ventana principal), REQ-003 (archivo) |
+| Interfaz | Barra de título, pestañas, cinta de Inicio, hoja editable y barra de estado. Abre, muestra y guarda `.md` (menú Archivo, Ctrl+N/O/S). Los botones de la cinta aún no actúan |
+| Tests | 23/23 |
+| Markdown | CommonMark + GFM; ver `../03_contratos/dialecto_markdown_v1.0.md`. HTML incrustado y notas al pie no se conservan (se avisa al abrir) |
 | Ejecutable | Portable x64, 108 MB, sin icono propio ni firma |
