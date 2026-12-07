@@ -1,7 +1,7 @@
 import { Editor } from '@tiptap/core'
 import { expect, test } from 'vitest'
 import { estadoDe } from './Cinta'
-import { CINTA_INICIO, controlesDe } from './cintaInicio'
+import { CINTA_INICIO, controlesDe, type Control } from './cintaInicio'
 import { abrirMarkdown, EXTENSIONES, guardarMarkdown } from './markdown'
 
 const CONTROLES = controlesDe(CINTA_INICIO)
@@ -24,29 +24,28 @@ function pulsar(editor: Editor, ...ids: string[]): string {
   return guardarMarkdown(editor.getJSON(), LF)
 }
 
-test('cintaDeInicioTieneLosCincoGruposEnOrden', () => {
-  expect(CINTA_INICIO.map((grupo) => grupo.nombre)).toEqual(['Portapapeles', 'Fuente', 'Párrafo', 'Estilos', 'Edición'])
+test('cintaDeInicioTieneSusSeisGruposEnOrden', () => {
+  expect(CINTA_INICIO.map((grupo) => grupo.nombre)).toEqual(['Portapapeles', 'Fuente', 'Párrafo', 'Estilos', 'Insertar', 'Edición'])
 })
 
-test('controlesSinEquivalenteMarkdownEstanDeshabilitados', () => {
+test('soloQuedanDeshabilitadosLosSeisControlesConReqPendiente', () => {
   const deshabilitados = CONTROLES.filter((control) => control.deshabilitado).map((control) => control.id)
 
   expect(deshabilitados.sort()).toEqual(
-    [
-      // REQ-002 D-01: sin equivalente en Markdown
-      'copiar-formato', 'fuente', 'tamano-fuente', 'agrandar-fuente', 'encoger-fuente', 'efectos-texto', 'color-fuente',
-      'alinear-izquierda', 'centrar', 'alinear-derecha', 'justificar', 'interlineado', 'sombreado',
-      // REQ-004 D-01
-      'subindice', 'superindice', 'resaltado',
-      // REQ-004 CAMBIO-03: hasta su REQ
-      'mayusculas', 'lista-multinivel', 'ordenar', 'mostrar-todo', 'buscar', 'reemplazar'
-    ].sort()
+    // REQ-008 D-02: hasta REQ-012 a REQ-016
+    ['mayusculas', 'lista-multinivel', 'ordenar', 'mostrar-todo', 'buscar', 'reemplazar'].sort()
   )
+  expect(CONTROLES).toHaveLength(23 + 5) // 23 controles y 5 estilos
 })
 
-test('todoControlHabilitadoTieneAccion', () => {
-  const sinAccion = CONTROLES.filter((control) => !control.deshabilitado && !control.accion).map((control) => control.id)
-  expect(sinAccion).toEqual([])
+test('ningunaFlechaSinMenu', () => {
+  const flechas = (CONTROLES as Control[]).filter((control) => control.flecha && !control.deshabilitado && !control.abre)
+  expect(flechas.map((control) => control.id)).toEqual([])
+})
+
+test('todoControlHabilitadoActuaOAbreAlgo', () => {
+  const sinAccion = (CONTROLES as Control[]).filter((control) => !control.deshabilitado && !control.accion && !control.abre)
+  expect(sinAccion.map((control) => control.id)).toEqual([])
 })
 
 test('negritaCursivaYTachadoGeneranSuMarkdown', () => {
