@@ -1,0 +1,11 @@
+body {
+  margin: 0;
+  background: var(--color-background-canvas);
+  color: var(--color-text-primary);
+  font-family: var(--typography-fontFamily-base), sans-serif;
+  font-size: var(--typography-fontSize-body);
+}
+
+.prueba {
+  margin: var(--spacing-xl);
+}
