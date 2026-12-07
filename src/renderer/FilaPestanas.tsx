@@ -1,17 +1,13 @@
 import { useRef, useState } from 'react'
 
-// REQ-002 D-02: solo estas cuatro. Vista aún no tiene cinta: no cambia de pestaña.
-export type Pestana = 'Inicio' | 'Insertar'
-const PESTANAS = ['Inicio', 'Insertar', 'Vista'] as const
+// REQ-008 D-04: solo Archivo e Inicio.
 
 export type EntradaDeMenu = { texto: string; atajo: string; accion: () => void }
 
 // «Archivo» abre un menú simple hasta que exista la pantalla de Archivo (REQ-003 D-02).
 export function FilaPestanas(props: {
   menuArchivo: EntradaDeMenu[]
-  activa: Pestana
-  alCambiar: (pestana: Pestana) => void
-  // REQ-011: con la cinta contraída ninguna pestaña se marca; pulsar una la despliega y el doble clic la contrae.
+  // REQ-011: con la cinta contraída Inicio no se marca; pulsarla la despliega y el doble clic la contrae.
   contraida: boolean
   alContraer: (contraida: boolean) => void
 }) {
@@ -45,23 +41,18 @@ export function FilaPestanas(props: {
           </div>
         </>
       )}
-      {PESTANAS.map((pestana) => (
-        <button
-          key={pestana}
-          className={pestana === props.activa && !props.contraida ? 'pestana activa' : 'pestana'}
-          // preventDefault: cambiar de pestaña no le quita el foco ni la selección a la hoja
-          onMouseDown={(evento) => evento.preventDefault()}
-          onClick={(evento) => {
-            if (pestana === 'Vista') return
-            if (evento.detail <= 1) acabaDeDesplegar.current = props.contraida
-            props.alCambiar(pestana)
-            props.alContraer(false)
-          }}
-          onDoubleClick={() => pestana !== 'Vista' && !acabaDeDesplegar.current && props.alContraer(true)}
-        >
-          <span>{pestana}</span>
-        </button>
-      ))}
+      <button
+        className={props.contraida ? 'pestana' : 'pestana activa'}
+        // preventDefault: pulsar la pestaña no le quita el foco ni la selección a la hoja
+        onMouseDown={(evento) => evento.preventDefault()}
+        onClick={(evento) => {
+          if (evento.detail <= 1) acabaDeDesplegar.current = props.contraida
+          props.alContraer(false)
+        }}
+        onDoubleClick={() => !acabaDeDesplegar.current && props.alContraer(true)}
+      >
+        <span>Inicio</span>
+      </button>
     </nav>
   )
 }

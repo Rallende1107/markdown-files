@@ -213,8 +213,7 @@ button {
 }
 
 .boton-cinta:hover:enabled,
-.estilo:hover:enabled,
-.galeria-expandir:hover:enabled {
+.estilo:hover:enabled {
   background: var(--color-state-hover);
 }
 
@@ -226,65 +225,31 @@ button {
 
 .boton-cinta:disabled,
 .boton-cinta:disabled .icono,
-.boton-cinta:disabled .flecha,
-.combo:disabled,
-.combo:disabled .flecha,
-.estilo:disabled {
+.boton-cinta:disabled .flecha {
   color: var(--color-text-disabled);
 }
 
-.combo {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  height: var(--size-comboHeight);
-  padding: 0 var(--spacing-xs);
-  box-sizing: border-box;
-  background: var(--color-background-toolbar);
-  border: var(--border-width) solid var(--color-border-default);
-  border-radius: var(--radius-control);
-  white-space: nowrap;
-}
-
-.combo:disabled {
-  border-color: var(--color-border-separator);
-}
-
-/* Galería de estilos (SPEC L4204) */
+/* Estilos (REQ-008 D-03): cinco botones compactos en dos filas, con vista previa del estilo */
 
 .galeria {
-  display: flex;
-  align-items: stretch;
-  border: var(--border-width) solid var(--color-border-separator);
-  border-radius: var(--radius-control);
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  gap: var(--spacing-sm) 2px;
 }
 
 .estilo {
-  width: var(--size-galleryCell-width);
-  height: var(--size-galleryCell-height);
+  height: var(--size-ribbonButtonSmall);
+  padding: 0 var(--spacing-sm);
   box-sizing: border-box;
   border: var(--border-width) solid transparent;
-  overflow: hidden;
+  border-radius: var(--radius-control);
   white-space: nowrap;
   font-family: var(--typography-fontFamily-document), Calibri, var(--typography-fontFamily-base), sans-serif;
-  font-size: 15px; /* tamaños de vista previa tomados a ojo de 10-inicio-cinta.png */
 }
 
 .estilo.seleccionado {
   background: var(--color-state-selected);
   border-color: var(--color-state-selectedBorder);
-}
-
-.estilo-titulo-1 {
-  font-size: 24px;
-}
-
-.estilo-titulo-2 {
-  font-size: 19px;
-}
-
-.estilo-titulo-3 {
-  font-size: 17px;
 }
 
 .estilo-titulo-1,
@@ -293,16 +258,13 @@ button {
   color: var(--color-accent-text); /* el color de título del tema de Word no está en los tokens */
 }
 
+.estilo-titulo-1 {
+  font-weight: bold;
+}
+
 .estilo-cita {
   font-style: italic;
   color: var(--color-text-secondary);
-}
-
-.galeria-expandir {
-  width: var(--size-iconSmall);
-  display: grid;
-  place-items: center;
-  border-left: var(--border-width) solid var(--color-border-separator);
 }
 
 /* ---------- Lienzo y hoja (SPEC L50) ---------- */

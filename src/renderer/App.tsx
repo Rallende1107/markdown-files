@@ -4,9 +4,8 @@ import { BarraEstado } from './BarraEstado'
 import { BarraTitulo } from './BarraTitulo'
 import { Cinta } from './Cinta'
 import { CINTA_INICIO } from './cintaInicio'
-import { CINTA_INSERTAR } from './cintaInsertar'
 import { nombreDe, useDocumento } from './documento'
-import { FilaPestanas, type Pestana } from './FilaPestanas'
+import { FilaPestanas } from './FilaPestanas'
 import { EXTENSIONES } from './markdown'
 import { useZoom } from './zoom'
 import { MenuContextualTabla, puntoDeMenuDeTabla, type Punto } from './MenuContextualTabla'
@@ -14,7 +13,6 @@ import { MenuContextualTabla, puntoDeMenuDeTabla, type Punto } from './MenuConte
 export function App() {
   const editor = useEditor({ extensions: EXTENSIONES, autofocus: true })
   const documento = useDocumento(editor)
-  const [pestana, setPestana] = useState<Pestana>('Inicio')
   const [zoom, setZoom] = useZoom()
   // REQ-011: la cinta empieza desplegada y no se recuerda entre sesiones (D-03).
   const [cintaContraida, setCintaContraida] = useState(false)
@@ -24,8 +22,6 @@ export function App() {
     <>
       <BarraTitulo editor={editor} documento={nombreDe(documento.ruta)} alGuardar={documento.guardar} />
       <FilaPestanas
-        activa={pestana}
-        alCambiar={setPestana}
         contraida={cintaContraida}
         alContraer={setCintaContraida}
         menuArchivo={[
@@ -36,7 +32,7 @@ export function App() {
         ]}
       />
       <Cinta
-        grupos={pestana === 'Insertar' ? CINTA_INSERTAR : CINTA_INICIO}
+        grupos={CINTA_INICIO}
         editor={editor}
         contraida={cintaContraida}
         alContraer={() => setCintaContraida(true)}

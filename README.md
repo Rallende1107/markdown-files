@@ -23,7 +23,7 @@ src/preload/           puente con el renderer: lo único del sistema que ve la i
 src/renderer/          interfaz React: un archivo por región (BarraTitulo, FilaPestanas, Cinta, BarraEstado)
                        markdown.ts: conversión .md <-> documento (sin interfaz)
                        documento.ts: archivo abierto y comandos Nuevo, Abrir, Guardar, Guardar como
-                       cintaInicio.ts, cintaInsertar.ts: controles de cada cinta y lo que hace cada uno
+                       cintaInicio.ts, cintaInsertar.ts: controles de la cinta (el grupo Insertar va aparte) y lo que hace cada uno
                        MenuTabla.tsx, DialogoVinculo.tsx: cuadrícula de tabla y diálogo de vínculo
                        zoom.ts: zoom de la hoja y sus atajos (barra de estado)
                        tabla.ts, MenuContextualTabla.tsx: comandos para editar una tabla y su menú (clic derecho)
@@ -37,8 +37,8 @@ nunca escritos a mano.
 
 | Ítem | Estado |
 |------|--------|
-| REQ implementados | REQ-001 (fundaciones), REQ-002 (ventana principal), REQ-003 (archivo), REQ-004 (formato desde Inicio), REQ-005 (insertar tabla, imagen y vínculo), REQ-006 (edición de tabla), REQ-007 (tablas compactas al guardar), REQ-010 (recuento de palabras y zoom), REQ-011 (ocultar y desplegar la cinta) |
-| Interfaz | Barra de título, pestañas, cinta de Inicio, hoja editable y barra de estado. Abre, muestra y guarda `.md` (menú Archivo, Ctrl+N/O/S). La cinta de Inicio da formato (negrita, cursiva, subrayado, tachado, listas, sangría, títulos, cita, línea horizontal); sin menús desplegables. La pestaña Insertar trae Tabla (cuadrícula), Imágenes (desde el equipo) y Vínculo (diálogo, Ctrl+K). Clic derecho sobre una tabla: insertar y eliminar filas y columnas, eliminar tabla. Barra de estado con recuento de palabras y zoom de 10 a 500 % (botones, deslizador, Ctrl +, Ctrl -, Ctrl+0, Ctrl + rueda). La cinta se contrae con la flecha de su esquina inferior derecha o con doble clic en una pestaña, y se despliega pulsando una pestaña |
-| Tests | 61/61 |
-| Markdown | CommonMark + GFM; ver `../03_contratos/dialecto_markdown_v1.2.md` y `mapeo_comando_markdown_v1.3.md`. HTML incrustado y notas al pie no se conservan (se avisa al abrir) |
+| REQ implementados | REQ-001 (fundaciones), REQ-002 (ventana principal), REQ-003 (archivo), REQ-004 (formato desde Inicio), REQ-005 (insertar tabla, imagen y vínculo), REQ-006 (edición de tabla), REQ-007 (tablas compactas al guardar), REQ-008 (limpieza de la cinta), REQ-010 (recuento de palabras y zoom), REQ-011 (ocultar y desplegar la cinta) |
+| Interfaz | Barra de título, pestañas Archivo e Inicio, cinta de Inicio, hoja editable y barra de estado. Abre, muestra y guarda `.md` (menú Archivo, Ctrl+N/O/S). La cinta de Inicio da formato (negrita, cursiva, subrayado, tachado, listas, sangría, títulos, cita, línea horizontal) y trae el grupo Insertar: Tabla (cuadrícula), Imágenes (desde el equipo) y Vínculo (diálogo, Ctrl+K). Quedan deshabilitados seis botones a la espera de su REQ: Buscar, Reemplazar, Cambiar mayúsculas, Lista multinivel, Ordenar y Mostrar todo. Clic derecho sobre una tabla: insertar y eliminar filas y columnas, eliminar tabla. Barra de estado con recuento de palabras y zoom de 10 a 500 % (botones, deslizador, Ctrl +, Ctrl -, Ctrl+0, Ctrl + rueda). La cinta se contrae con la flecha de su esquina inferior derecha o con doble clic en la pestaña Inicio, y se despliega pulsándola |
+| Tests | 62/62 |
+| Markdown | CommonMark + GFM; ver `../03_contratos/dialecto_markdown_v1.2.md` y `mapeo_comando_markdown_v1.4.md`. HTML incrustado y notas al pie no se conservan (se avisa al abrir) |
 | Ejecutable | Portable x64, 108 MB, sin icono propio ni firma |

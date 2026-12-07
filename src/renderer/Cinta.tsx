@@ -64,9 +64,6 @@ function BloqueCinta({ bloque, editor, estados, alAbrir }: Props & { bloque: Blo
               {estilo.nombre}
             </button>
           ))}
-          <button className="galeria-expandir" title="Estilos" aria-label="Estilos" disabled>
-            <ChevronDown className="flecha" />
-          </button>
         </div>
       )
   }
@@ -83,7 +80,7 @@ export function Cinta(props: { grupos: Grupo[]; editor: Editor; contraida: boole
   const [menuTabla, setMenuTabla] = useState<{ left: number; top: number } | null>(null)
   const [vinculo, setVinculo] = useState<Vinculo | null>(null)
 
-  // Ctrl+K abre el diálogo de vínculo desde cualquier pestaña (REQ-005 D-06).
+  // Ctrl+K abre el diálogo de vínculo (REQ-005 D-06).
   useEffect(() => {
     const alTeclear = (evento: KeyboardEvent) => {
       if (!evento.ctrlKey || evento.altKey || evento.shiftKey || evento.key.toLowerCase() !== 'k') return

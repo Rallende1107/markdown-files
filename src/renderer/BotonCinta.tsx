@@ -12,16 +12,6 @@ export function BotonCinta(props: {
 }) {
   const { control, estado } = props
 
-  // Desplegable (Fuente, Tamaño)
-  if (control.valor !== undefined) {
-    return (
-      <button className="combo" style={{ width: control.ancho }} disabled={estado.deshabilitado} title={control.nombre}>
-        <span>{control.valor}</span>
-        <ChevronDown className="flecha" />
-      </button>
-    )
-  }
-
   const Icono = control.icono
   const clases = ['boton-cinta', props.grande && 'grande', estado.activo && 'activo'].filter(Boolean).join(' ')
   return (

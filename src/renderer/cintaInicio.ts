@@ -1,21 +1,15 @@
 // Contenido de la cinta de Inicio y lo que hace cada control (REQ-002, REQ-004).
+// REQ-008: solo lo que Markdown permite, más el grupo Insertar.
 // Nombres según SPEC.md L1258–1330. Esta lista es el catálogo de comandos: no hay otro registro.
 import type { Editor } from '@tiptap/core'
+import { GRUPO_INSERTAR } from './cintaInsertar'
 import {
-  AArrowDown,
-  AArrowUp,
-  AlignCenter,
-  AlignJustify,
-  AlignLeft,
-  AlignRight,
   ArrowDownAZ,
-  Baseline,
   Bold,
   CaseSensitive,
   ClipboardPaste,
   Copy,
   Grid2x2,
-  Highlighter,
   IndentDecrease,
   IndentIncrease,
   Italic,
@@ -23,19 +17,13 @@ import {
   ListOrdered,
   ListTree,
   MousePointer,
-  PaintBucket,
-  Paintbrush,
   Pilcrow,
   RemoveFormatting,
   Replace,
   Scissors,
   Search,
   Strikethrough,
-  Subscript,
-  Superscript,
-  Type,
   Underline,
-  UnfoldVertical,
   type LucideIcon
 } from 'lucide-react'
 
@@ -45,9 +33,7 @@ export type Control = {
   icono?: LucideIcon
   texto?: string // texto visible junto al icono
   flecha?: boolean // abre un menú
-  deshabilitado?: boolean // sin equivalente en Markdown (REQ-002 D-01)
-  valor?: string // solo desplegables: texto mostrado
-  ancho?: number // solo desplegables: ancho en px (SPEC L4203)
+  deshabilitado?: boolean // posible en Markdown, pero espera su REQ (REQ-008 D-02: REQ-012 a REQ-016)
   atajo?: string // se muestra en el tooltip
   accion?: (editor: Editor) => void // todo control habilitado tiene una, o abre algo
   abre?: 'tabla' | 'vinculo' // en vez de actuar, abre el menú Tabla o el diálogo de vínculo (REQ-005)
@@ -88,13 +74,12 @@ export const CINTA_INICIO: Grupo[] = [
   {
     nombre: 'Portapapeles',
     bloques: [
-      { tipo: 'grande', control: { id: 'pegar', nombre: 'Pegar', atajo: 'Ctrl+V', icono: ClipboardPaste, texto: 'Pegar', flecha: true, accion: portapapeles('paste') } },
+      { tipo: 'grande', control: { id: 'pegar', nombre: 'Pegar', atajo: 'Ctrl+V', icono: ClipboardPaste, texto: 'Pegar', accion: portapapeles('paste') } },
       {
         tipo: 'columna',
         controles: [
           { id: 'cortar', nombre: 'Cortar', atajo: 'Ctrl+X', icono: Scissors, texto: 'Cortar', accion: portapapeles('cut'), disponible: haySeleccion },
-          { id: 'copiar', nombre: 'Copiar', atajo: 'Ctrl+C', icono: Copy, texto: 'Copiar', accion: portapapeles('copy'), disponible: haySeleccion },
-          { id: 'copiar-formato', nombre: 'Copiar formato', icono: Paintbrush, texto: 'Copiar formato', deshabilitado: true }
+          { id: 'copiar', nombre: 'Copiar', atajo: 'Ctrl+C', icono: Copy, texto: 'Copiar', accion: portapapeles('copy'), disponible: haySeleccion }
         ]
       }
     ]
@@ -106,23 +91,14 @@ export const CINTA_INICIO: Grupo[] = [
         tipo: 'filas',
         filas: [
           [
-            { id: 'fuente', nombre: 'Fuente', valor: 'Aptos (Cuerpo)', ancho: 125, deshabilitado: true },
-            { id: 'tamano-fuente', nombre: 'Tamaño de fuente', valor: '12', ancho: 43, deshabilitado: true },
-            { id: 'agrandar-fuente', nombre: 'Agrandar fuente', icono: AArrowUp, deshabilitado: true },
-            { id: 'encoger-fuente', nombre: 'Encoger fuente', icono: AArrowDown, deshabilitado: true },
-            { id: 'mayusculas', nombre: 'Cambiar mayúsculas y minúsculas', icono: CaseSensitive, flecha: true, deshabilitado: true },
-            { id: 'borrar-formato', nombre: 'Borrar formato', icono: RemoveFormatting, accion: (e) => e.chain().focus().unsetAllMarks().run() }
-          ],
-          [
             { id: 'negrita', nombre: 'Negrita', atajo: 'Ctrl+B', icono: Bold, accion: (e) => e.chain().focus().toggleBold().run(), activo: (e) => e.isActive('bold') },
             { id: 'cursiva', nombre: 'Cursiva', atajo: 'Ctrl+I', icono: Italic, accion: (e) => e.chain().focus().toggleItalic().run(), activo: (e) => e.isActive('italic') },
-            { id: 'subrayado', nombre: 'Subrayado', atajo: 'Ctrl+U', icono: Underline, flecha: true, accion: (e) => e.chain().focus().toggleUnderline().run(), activo: (e) => e.isActive('underline') },
-            { id: 'tachado', nombre: 'Tachado', icono: Strikethrough, accion: (e) => e.chain().focus().toggleStrike().run(), activo: (e) => e.isActive('strike') },
-            { id: 'subindice', nombre: 'Subíndice', icono: Subscript, deshabilitado: true },
-            { id: 'superindice', nombre: 'Superíndice', icono: Superscript, deshabilitado: true },
-            { id: 'efectos-texto', nombre: 'Efectos de texto y tipografía', icono: Type, flecha: true, deshabilitado: true },
-            { id: 'resaltado', nombre: 'Color de resaltado del texto', icono: Highlighter, flecha: true, deshabilitado: true },
-            { id: 'color-fuente', nombre: 'Color de fuente', icono: Baseline, flecha: true, deshabilitado: true }
+            { id: 'subrayado', nombre: 'Subrayado', atajo: 'Ctrl+U', icono: Underline, accion: (e) => e.chain().focus().toggleUnderline().run(), activo: (e) => e.isActive('underline') },
+            { id: 'tachado', nombre: 'Tachado', icono: Strikethrough, accion: (e) => e.chain().focus().toggleStrike().run(), activo: (e) => e.isActive('strike') }
+          ],
+          [
+            { id: 'borrar-formato', nombre: 'Borrar formato', icono: RemoveFormatting, accion: (e) => e.chain().focus().unsetAllMarks().run() },
+            { id: 'mayusculas', nombre: 'Cambiar mayúsculas y minúsculas', icono: CaseSensitive, flecha: true, deshabilitado: true }
           ]
         ]
       }
@@ -135,23 +111,17 @@ export const CINTA_INICIO: Grupo[] = [
         tipo: 'filas',
         filas: [
           [
-            { id: 'vinetas', nombre: 'Viñetas', icono: List, flecha: true, accion: (e) => e.chain().focus().toggleBulletList().run(), activo: (e) => e.isActive('bulletList') },
-            { id: 'numeracion', nombre: 'Numeración', icono: ListOrdered, flecha: true, accion: (e) => e.chain().focus().toggleOrderedList().run(), activo: (e) => e.isActive('orderedList') },
-            { id: 'lista-multinivel', nombre: 'Lista multinivel', icono: ListTree, flecha: true, deshabilitado: true },
+            { id: 'vinetas', nombre: 'Viñetas', icono: List, accion: (e) => e.chain().focus().toggleBulletList().run(), activo: (e) => e.isActive('bulletList') },
+            { id: 'numeracion', nombre: 'Numeración', icono: ListOrdered, accion: (e) => e.chain().focus().toggleOrderedList().run(), activo: (e) => e.isActive('orderedList') },
+            { id: 'lista-multinivel', nombre: 'Lista multinivel', icono: ListTree, flecha: true, deshabilitado: true }
+          ],
+          [
             { id: 'disminuir-sangria', nombre: 'Disminuir sangría', icono: IndentDecrease, ...sangria('liftListItem') },
             { id: 'aumentar-sangria', nombre: 'Aumentar sangría', icono: IndentIncrease, ...sangria('sinkListItem') },
             { id: 'ordenar', nombre: 'Ordenar', icono: ArrowDownAZ, deshabilitado: true },
-            { id: 'mostrar-todo', nombre: 'Mostrar todo', icono: Pilcrow, deshabilitado: true }
-          ],
-          [
-            { id: 'alinear-izquierda', nombre: 'Alinear a la izquierda', icono: AlignLeft, deshabilitado: true },
-            { id: 'centrar', nombre: 'Centrar', icono: AlignCenter, deshabilitado: true },
-            { id: 'alinear-derecha', nombre: 'Alinear a la derecha', icono: AlignRight, deshabilitado: true },
-            { id: 'justificar', nombre: 'Justificar', icono: AlignJustify, deshabilitado: true },
-            { id: 'interlineado', nombre: 'Espaciado entre líneas y párrafos', icono: UnfoldVertical, flecha: true, deshabilitado: true },
-            { id: 'sombreado', nombre: 'Sombreado', icono: PaintBucket, flecha: true, deshabilitado: true },
+            { id: 'mostrar-todo', nombre: 'Mostrar todo', icono: Pilcrow, deshabilitado: true },
             // REQ-004 D-04: en Word la línea horizontal está dentro del menú de Bordes; aquí es su acción directa.
-            { id: 'bordes', nombre: 'Línea horizontal', icono: Grid2x2, flecha: true, accion: (e) => e.chain().focus().setHorizontalRule().run() }
+            { id: 'bordes', nombre: 'Línea horizontal', icono: Grid2x2, accion: (e) => e.chain().focus().setHorizontalRule().run() }
           ]
         ]
       }
@@ -186,15 +156,16 @@ export const CINTA_INICIO: Grupo[] = [
       }
     ]
   },
+  GRUPO_INSERTAR,
   {
     nombre: 'Edición',
     bloques: [
       {
         tipo: 'columna',
         controles: [
-          { id: 'buscar', nombre: 'Buscar', icono: Search, texto: 'Buscar', flecha: true, deshabilitado: true },
+          { id: 'buscar', nombre: 'Buscar', icono: Search, texto: 'Buscar', deshabilitado: true },
           { id: 'reemplazar', nombre: 'Reemplazar', icono: Replace, texto: 'Reemplazar', deshabilitado: true },
-          { id: 'seleccionar', nombre: 'Seleccionar todo', atajo: 'Ctrl+A', icono: MousePointer, texto: 'Seleccionar', flecha: true, accion: (e) => e.chain().focus().selectAll().run() }
+          { id: 'seleccionar', nombre: 'Seleccionar todo', atajo: 'Ctrl+A', icono: MousePointer, texto: 'Seleccionar', accion: (e) => e.chain().focus().selectAll().run() }
         ]
       }
     ]

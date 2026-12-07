@@ -1,4 +1,4 @@
-// Contenido de la cinta de Insertar y lo que hace cada control (REQ-005).
+// Grupo Insertar de la cinta de Inicio y lo que hace cada control (REQ-005; REQ-008 lo pasó a Inicio).
 // Solo lo que Markdown permite (D-01): tabla, imagen y vínculo. Nombres según SPEC.md L2029–2057.
 import type { Editor } from '@tiptap/core'
 import { Image, Link, Table } from 'lucide-react'
@@ -58,29 +58,17 @@ export function quitarVinculo(editor: Editor): void {
   editor.chain().focus().extendMarkRange('link').unsetLink().run()
 }
 
-export const CINTA_INSERTAR: Grupo[] = [
-  {
-    nombre: 'Tablas',
-    bloques: [
-      {
-        tipo: 'grande',
-        control: { id: 'tabla', nombre: 'Tabla', icono: Table, texto: 'Tabla', flecha: true, abre: 'tabla', disponible: (e) => !e.isActive('table') }
-      }
-    ]
-  },
-  {
-    nombre: 'Ilustraciones',
-    bloques: [
-      { tipo: 'grande', control: { id: 'imagenes', nombre: 'Imágenes', icono: Image, texto: 'Imágenes', flecha: true, accion: elegirImagen } }
-    ]
-  },
-  {
-    nombre: 'Vínculos',
-    bloques: [
-      {
-        tipo: 'grande',
-        control: { id: 'vinculo', nombre: 'Vínculo', atajo: 'Ctrl+K', icono: Link, texto: 'Vínculo', flecha: true, abre: 'vinculo', activo: (e) => e.isActive('link') }
-      }
-    ]
-  }
-]
+export const GRUPO_INSERTAR: Grupo = {
+  nombre: 'Insertar',
+  bloques: [
+    {
+      tipo: 'grande',
+      control: { id: 'tabla', nombre: 'Tabla', icono: Table, texto: 'Tabla', flecha: true, abre: 'tabla', disponible: (e) => !e.isActive('table') }
+    },
+    { tipo: 'grande', control: { id: 'imagenes', nombre: 'Imágenes', icono: Image, texto: 'Imágenes', accion: elegirImagen } },
+    {
+      tipo: 'grande',
+      control: { id: 'vinculo', nombre: 'Vínculo', atajo: 'Ctrl+K', icono: Link, texto: 'Vínculo', flecha: true, abre: 'vinculo', activo: (e) => e.isActive('link') }
+    }
+  ]
+}

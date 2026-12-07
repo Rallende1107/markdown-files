@@ -2,10 +2,10 @@ import { Editor } from '@tiptap/core'
 import { afterEach, expect, test } from 'vitest'
 import { estadoDe } from './Cinta'
 import { controlesDe, type Control } from './cintaInicio'
-import { aplicarVinculo, CINTA_INSERTAR, insertarImagen, insertarTabla, quitarVinculo, vinculoActual } from './cintaInsertar'
+import { aplicarVinculo, GRUPO_INSERTAR, insertarImagen, insertarTabla, quitarVinculo, vinculoActual } from './cintaInsertar'
 import { abrirMarkdown, EXTENSIONES, fijarCarpetaDeImagenes, guardarMarkdown, rutaDeImagen, rutaParaGuardar } from './markdown'
 
-const CONTROLES = controlesDe(CINTA_INSERTAR) as Control[]
+const CONTROLES = controlesDe([GRUPO_INSERTAR]) as Control[]
 const LF = { frontMatter: '', saltoDeLinea: '\n' } as const
 
 function editorCon(markdown: string): Editor {
@@ -20,8 +20,8 @@ const idaYVuelta = (markdown: string) => guardarMarkdown(abrirMarkdown(markdown)
 
 afterEach(() => fijarCarpetaDeImagenes(''))
 
-test('cintaDeInsertarSoloTraeLoQueMarkdownPermite', () => {
-  expect(CINTA_INSERTAR.map((grupo) => grupo.nombre)).toEqual(['Tablas', 'Ilustraciones', 'Vínculos'])
+test('grupoInsertarSoloTraeLoQueMarkdownPermite', () => {
+  expect(GRUPO_INSERTAR.nombre).toBe('Insertar')
   expect(CONTROLES.map((control) => control.id)).toEqual(['tabla', 'imagenes', 'vinculo'])
 })
 
