@@ -6,6 +6,7 @@ import { Cinta } from './Cinta'
 import { CINTA_INICIO } from './cintaInicio'
 import { nombreDe, useDocumento } from './documento'
 import { FilaPestanas } from './FilaPestanas'
+import { irAlTitulo } from './indice'
 import { EXTENSIONES } from './markdown'
 import { useZoom } from './zoom'
 import { MenuContextualTabla, puntoDeMenuDeTabla, type Punto } from './MenuContextualTabla'
@@ -47,7 +48,19 @@ export function App() {
           setMenuDeTabla(punto)
         }}
       >
-        <EditorContent editor={editor} className="hoja" style={{ zoom: zoom / 100 }} />
+        <EditorContent
+          editor={editor}
+          className="hoja"
+          style={{ zoom: zoom / 100 }}
+          // Ctrl+clic en un vínculo `#…`: salta a su título (REQ-017 D-03).
+          onClick={(evento) => {
+            const vinculo = (evento.target as HTMLElement).closest('a')
+            const href = vinculo?.getAttribute('href') ?? ''
+            if (!evento.ctrlKey || !href.startsWith('#')) return
+            evento.preventDefault()
+            irAlTitulo(editor, href)
+          }}
+        />
       </main>
       {menuDeTabla && <MenuContextualTabla editor={editor} punto={menuDeTabla} alCerrar={() => setMenuDeTabla(null)} />}
       <BarraEstado editor={editor} zoom={zoom} alCambiarZoom={setZoom} />

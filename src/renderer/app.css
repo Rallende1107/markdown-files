@@ -207,8 +207,16 @@ button {
   flex-direction: column;
   gap: 2px;
   min-width: 42px; /* SPEC L4201: 42–86 de ancho */
+  max-width: 86px;
   height: var(--size-ribbonButtonLargeHeight);
   padding: var(--spacing-xs);
+}
+
+/* Un texto largo pasa a dos líneas, como «Tabla de contenido» en Word (screenshots/14-referencias-cinta.png). */
+.boton-cinta.grande span {
+  white-space: normal;
+  text-align: center;
+  line-height: 1.15;
 }
 
 .boton-cinta.grande .icono {
