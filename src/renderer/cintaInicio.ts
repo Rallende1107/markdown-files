@@ -15,8 +15,8 @@ import {
   IndentIncrease,
   Italic,
   List,
+  ListChecks,
   ListOrdered,
-  ListTree,
   Moon,
   MousePointer,
   Pilcrow,
@@ -115,7 +115,8 @@ export const CINTA_INICIO: Grupo[] = [
           [
             { id: 'vinetas', nombre: 'Viñetas', icono: List, accion: (e) => e.chain().focus().toggleBulletList().run(), activo: (e) => e.isActive('bulletList') },
             { id: 'numeracion', nombre: 'Numeración', icono: ListOrdered, accion: (e) => e.chain().focus().toggleOrderedList().run(), activo: (e) => e.isActive('orderedList') },
-            { id: 'lista-multinivel', nombre: 'Lista multinivel', icono: ListTree, flecha: true, deshabilitado: true }
+            // REQ-014: ocupa el lugar de «Lista multinivel» de Word; extensión declarada respecto de la SPEC.
+            { id: 'lista-de-tareas', nombre: 'Lista de tareas', icono: ListChecks, accion: (e) => e.chain().focus().toggleTaskList().run(), activo: (e) => e.isActive('taskList') }
           ],
           [
             { id: 'disminuir-sangria', nombre: 'Disminuir sangría', icono: IndentDecrease, ...sangria('liftListItem') },

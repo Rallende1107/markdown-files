@@ -28,12 +28,12 @@ test('cintaDeInicioTieneSusSieteGruposEnOrden', () => {
   expect(CINTA_INICIO.map((grupo) => grupo.nombre)).toEqual(['Portapapeles', 'Fuente', 'Párrafo', 'Estilos', 'Insertar', 'Edición', 'Tema'])
 })
 
-test('soloQuedanDeshabilitadosLosTresControlesConReqPendiente', () => {
+test('soloQuedanDeshabilitadosLosDosControlesConReqPendiente', () => {
   const deshabilitados = CONTROLES.filter((control) => control.deshabilitado).map((control) => control.id)
 
   expect(deshabilitados.sort()).toEqual(
-    // REQ-008 D-02: hasta REQ-014 a REQ-016
-    ['lista-multinivel', 'ordenar', 'mostrar-todo'].sort()
+    // REQ-008 D-02: hasta REQ-015 y REQ-016
+    ['ordenar', 'mostrar-todo'].sort()
   )
   expect(CONTROLES).toHaveLength(24 + 5) // 24 controles y 5 estilos
 })
@@ -113,4 +113,23 @@ test('cortarYCopiarRequierenSeleccion', () => {
   expect(estadoDe(copiar, editor).deshabilitado).toBe(false)
   editor.commands.setTextSelection(2)
   expect(estadoDe(copiar, editor).deshabilitado).toBe(true)
+})
+
+// REQ-014: lista de tareas.
+test('listaDeTareasSeCreaYSeGuardaComoCasillas', () => {
+  expect(pulsar(editorCon('uno\n\ndos'), 'lista-de-tareas')).toBe('- [ ] uno\n- [ ] dos\n')
+})
+
+test('listaDeTareasSeQuitaAlPulsarDeNuevo', () => {
+  expect(pulsar(editorCon('- [ ] uno\n- [x] dos'), 'lista-de-tareas')).toBe('uno\n\ndos\n')
+})
+
+test('listaDeTareasSeMarcaActivaConElCursorDentro', () => {
+  const tareas = CONTROLES.find((c) => c.id === 'lista-de-tareas')!
+  expect(estadoDe(tareas, editorCon('texto')).activo).toBe(false)
+  expect(estadoDe(tareas, editorCon('- [ ] uno')).activo).toBe(true)
+})
+
+test('listaDeVinetasPasaAListaDeTareas', () => {
+  expect(pulsar(editorCon('- uno\n- dos'), 'lista-de-tareas')).toBe('- [ ] uno\n- [ ] dos\n')
 })
