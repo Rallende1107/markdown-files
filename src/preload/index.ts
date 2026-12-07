@@ -21,6 +21,8 @@ const archivos = {
     ipcRenderer.removeAllListeners('quiere-cerrar')
     ipcRenderer.on('quiere-cerrar', () => accion())
   },
+  /** Cortar, copiar o pegar sobre la selección, como lo haría el teclado. */
+  edicion: (operacion: 'cut' | 'copy' | 'paste'): void => ipcRenderer.send('edicion', operacion),
   /** Cierra la ventana sin volver a preguntar. */
   cerrar: (): void => ipcRenderer.send('cerrar')
 }

@@ -22,7 +22,7 @@ export function App() {
           { texto: 'Guardar como', atajo: 'Ctrl+Mayús+S', accion: documento.guardarComo }
         ]}
       />
-      <Cinta grupos={CINTA_INICIO} />
+      <Cinta grupos={CINTA_INICIO} editor={editor} />
       <main className="lienzo">
         <EditorContent editor={editor} className="hoja" />
       </main>

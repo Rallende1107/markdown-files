@@ -23,7 +23,7 @@ src/preload/           puente con el renderer: lo único del sistema que ve la i
 src/renderer/          interfaz React: un archivo por región (BarraTitulo, FilaPestanas, Cinta, BarraEstado)
                        markdown.ts: conversión .md <-> documento (sin interfaz)
                        documento.ts: archivo abierto y comandos Nuevo, Abrir, Guardar, Guardar como
-                       cintaInicio.ts: contenido de la cinta de Inicio
+                       cintaInicio.ts: controles de la cinta de Inicio y lo que hace cada uno
                        tokens.css (generado) y app.css
 ```
 
@@ -34,8 +34,8 @@ nunca escritos a mano.
 
 | Ítem | Estado |
 |------|--------|
-| REQ implementados | REQ-001 (fundaciones), REQ-002 (ventana principal), REQ-003 (archivo) |
-| Interfaz | Barra de título, pestañas, cinta de Inicio, hoja editable y barra de estado. Abre, muestra y guarda `.md` (menú Archivo, Ctrl+N/O/S). Los botones de la cinta aún no actúan |
-| Tests | 23/23 |
-| Markdown | CommonMark + GFM; ver `../03_contratos/dialecto_markdown_v1.0.md`. HTML incrustado y notas al pie no se conservan (se avisa al abrir) |
+| REQ implementados | REQ-001 (fundaciones), REQ-002 (ventana principal), REQ-003 (archivo), REQ-004 (formato desde Inicio) |
+| Interfaz | Barra de título, pestañas, cinta de Inicio, hoja editable y barra de estado. Abre, muestra y guarda `.md` (menú Archivo, Ctrl+N/O/S). La cinta de Inicio da formato (negrita, cursiva, subrayado, tachado, listas, sangría, títulos, cita, línea horizontal); sin menús desplegables |
+| Tests | 34/34 |
+| Markdown | CommonMark + GFM; ver `../03_contratos/dialecto_markdown_v1.1.md` y `mapeo_comando_markdown_v1.0.md`. HTML incrustado y notas al pie no se conservan (se avisa al abrir) |
 | Ejecutable | Portable x64, 108 MB, sin icono propio ni firma |
