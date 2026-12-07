@@ -49,7 +49,8 @@ export type Control = {
   valor?: string // solo desplegables: texto mostrado
   ancho?: number // solo desplegables: ancho en px (SPEC L4203)
   atajo?: string // se muestra en el tooltip
-  accion?: (editor: Editor) => void // todo control habilitado tiene una
+  accion?: (editor: Editor) => void // todo control habilitado tiene una, o abre algo
+  abre?: 'tabla' | 'vinculo' // en vez de actuar, abre el menú Tabla o el diálogo de vínculo (REQ-005)
   activo?: (editor: Editor) => boolean // se dibuja activado (p. ej. Negrita sobre texto en negrita)
   disponible?: (editor: Editor) => boolean // false = deshabilitado en este momento
 }

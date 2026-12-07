@@ -537,3 +537,114 @@ button {
 .hoja .ProseMirror a {
   color: var(--color-text-link);
 }
+
+/* ---------- Pestaña Insertar (REQ-005) ---------- */
+
+/* Menú Tabla: se abre bajo su botón (11-insertar-m03-tabla.png). Fijo porque la cinta recorta lo que sobresale. */
+.menu-tabla {
+  position: fixed;
+  min-width: 0;
+  padding: var(--spacing-sm);
+}
+
+.menu-encabezado {
+  padding: var(--spacing-xs) var(--spacing-xs) var(--spacing-sm);
+  font-weight: var(--typography-fontWeight-semibold);
+}
+
+.cuadricula-tabla {
+  display: grid;
+  gap: var(--spacing-xs);
+}
+
+.menu .cuadricula-tabla button {
+  width: 22px; /* celda de la cuadrícula medida a ojo en la captura; sin token */
+  height: 22px;
+  padding: 0;
+  border: var(--border-width) solid var(--color-border-default);
+  border-radius: 0;
+}
+
+.menu .cuadricula-tabla button.marcada {
+  background: var(--color-state-selected);
+  border-color: var(--color-accent-default);
+}
+
+/* Diálogo de vínculo: aspecto de diálogo clásico (SPEC L4218). Extensión declarada (REQ-005 D-05). */
+.dialogo-fondo {
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+}
+
+.dialogo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  width: 384px; /* ancho del diálogo Marcador (54-dlg-marcador.png); sin token */
+  padding: 0 var(--spacing-md) var(--spacing-md);
+  background: var(--color-dialog-background);
+  color: var(--color-dialog-text);
+  border: var(--border-width) solid var(--color-border-default);
+  border-radius: var(--radius-dialog);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 25%); /* sombra no medida en la SPEC (L4273) */
+  overflow: hidden;
+}
+
+.dialogo-titulo {
+  margin: 0 calc(var(--spacing-md) * -1);
+  padding: var(--spacing-md);
+  background: var(--color-dialog-titlebar);
+}
+
+.dialogo label {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.dialogo input {
+  height: var(--size-comboHeight);
+  padding: 0 var(--spacing-xs);
+  box-sizing: border-box;
+  font: inherit;
+  background: var(--color-dialog-field);
+  border: var(--border-width) solid var(--color-border-default);
+  user-select: text;
+}
+
+.dialogo input:focus {
+  outline: none;
+  border-color: var(--color-dialog-accent);
+}
+
+.dialogo-botones {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--spacing-sm);
+}
+
+.dialogo-botones button {
+  min-width: var(--size-dialogButton-width);
+  height: var(--size-dialogButton-height);
+  padding: 0 var(--spacing-sm);
+  background: var(--color-dialog-button);
+  border: var(--border-width) solid var(--color-dialog-buttonBorder);
+  border-radius: var(--radius-control);
+}
+
+.dialogo-botones button.predeterminado:enabled,
+.dialogo-botones button:focus-visible {
+  border-color: var(--color-dialog-accent);
+  outline: none;
+}
+
+.dialogo-botones button:disabled {
+  color: var(--color-text-disabled);
+}
+
+.dialogo-quitar {
+  margin-right: auto;
+}

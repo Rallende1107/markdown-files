@@ -1,9 +1,15 @@
 import { ChevronDown } from 'lucide-react'
+import type { MouseEvent } from 'react'
 import type { Control } from './cintaInicio'
 
 export type EstadoDeControl = { activo: boolean; deshabilitado: boolean }
 
-export function BotonCinta(props: { control: Control; estado: EstadoDeControl; alPulsar: () => void; grande?: boolean }) {
+export function BotonCinta(props: {
+  control: Control
+  estado: EstadoDeControl
+  alPulsar: (evento: MouseEvent<HTMLButtonElement>) => void
+  grande?: boolean
+}) {
   const { control, estado } = props
 
   // Desplegable (Fuente, Tamaño)

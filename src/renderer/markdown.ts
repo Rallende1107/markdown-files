@@ -15,10 +15,46 @@ export function fijarCarpetaDeImagenes(carpeta: string): void {
   carpetaDeImagenes = carpeta
 }
 
+/** Ruta del disco como dirección `file:`. Admite rutas que ya traen %20 sin codificarlas dos veces. */
+function comoUrl(ruta: string): string {
+  let limpia = ruta
+  try {
+    limpia = decodeURI(ruta)
+  } catch {
+    // un % suelto en el nombre: se deja como está
+  }
+  return encodeURI('file:///' + limpia.replace(/\\/g, '/'))
+}
+
 export function rutaDeImagen(src: string, carpeta: string): string {
+  if (/^[a-z]:[\\/]/i.test(src)) return comoUrl(src) // ruta absoluta de Windows (C:/…)
   const esAbsoluta = /^([a-z][a-z0-9+.-]*:|[\\/])/i.test(src)
   if (!carpeta || esAbsoluta) return src
-  return encodeURI('file:///' + `${carpeta}/${src}`.replace(/\\/g, '/'))
+  return comoUrl(`${carpeta}/${src}`)
+}
+
+/**
+ * Ruta que se guarda en el .md para una imagen del equipo (REQ-005 D-04): relativa a la carpeta
+ * del documento, o absoluta si el documento aún no se guardó o está en otra unidad. Siempre con `/`
+ * y con los espacios como %20, porque Markdown no admite espacios en la ruta.
+ */
+export function rutaParaGuardar(ruta: string, carpeta: string): string {
+  const partes = (texto: string) => texto.replace(/\\/g, '/').split('/').filter(Boolean)
+  const destino = partes(ruta)
+  const base = partes(carpeta)
+  let relativa = destino
+  if (base.length > 0 && base[0].toLowerCase() === destino[0].toLowerCase()) {
+    let comunes = 0
+    while (comunes < base.length && base[comunes].toLowerCase() === destino[comunes]?.toLowerCase()) comunes++
+    relativa = [...base.slice(comunes).map(() => '..'), ...destino.slice(comunes)]
+  }
+  return relativa.join('/').replace(/ /g, '%20')
+}
+
+/** Atributos de la imagen que se inserta desde una ruta del equipo; el texto alternativo es el nombre del archivo. */
+export function imagenDesde(ruta: string): { src: string; alt: string } {
+  const nombre = ruta.replace(/^.*[\\/]/, '').replace(/\.[^.]*$/, '')
+  return { src: rutaParaGuardar(ruta, carpetaDeImagenes), alt: nombre }
 }
 
 const Imagen = Image.extend({
@@ -29,7 +65,8 @@ const Imagen = Image.extend({
 })
 
 /** Extensiones del editor: CommonMark + GFM (REQ-003 D-01). */
-export const EXTENSIONES = [StarterKit, TableKit, TaskList, TaskItem.configure({ nested: true }), Imagen]
+// El clic en un vínculo solo coloca el cursor: la aplicación no abre páginas (REQ-005 PROB-02).
+export const EXTENSIONES = [StarterKit.configure({ link: { openOnClick: false } }), TableKit, TaskList, TaskItem.configure({ nested: true }), Imagen]
 
 const gestor = new MarkdownManager({ extensions: EXTENSIONES })
 
