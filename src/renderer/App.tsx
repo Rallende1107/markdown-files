@@ -8,12 +8,14 @@ import { CINTA_INSERTAR } from './cintaInsertar'
 import { nombreDe, useDocumento } from './documento'
 import { FilaPestanas, type Pestana } from './FilaPestanas'
 import { EXTENSIONES } from './markdown'
+import { useZoom } from './zoom'
 import { MenuContextualTabla, puntoDeMenuDeTabla, type Punto } from './MenuContextualTabla'
 
 export function App() {
   const editor = useEditor({ extensions: EXTENSIONES, autofocus: true })
   const documento = useDocumento(editor)
   const [pestana, setPestana] = useState<Pestana>('Inicio')
+  const [zoom, setZoom] = useZoom()
   const [menuDeTabla, setMenuDeTabla] = useState<Punto | null>(null)
 
   return (
@@ -40,10 +42,10 @@ export function App() {
           setMenuDeTabla(punto)
         }}
       >
-        <EditorContent editor={editor} className="hoja" />
+        <EditorContent editor={editor} className="hoja" style={{ zoom: zoom / 100 }} />
       </main>
       {menuDeTabla && <MenuContextualTabla editor={editor} punto={menuDeTabla} alCerrar={() => setMenuDeTabla(null)} />}
-      <BarraEstado />
+      <BarraEstado editor={editor} zoom={zoom} alCambiarZoom={setZoom} />
     </>
   )
 }

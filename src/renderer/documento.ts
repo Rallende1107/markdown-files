@@ -23,6 +23,11 @@ export function tituloDeVentana(ruta: string | null): string {
   return `${nombreDe(ruta)} - ${NOMBRE_APP}`
 }
 
+/** Palabras de un texto: lo que queda separado por espacios o saltos de línea (barra de estado, REQ-010). */
+export function contarPalabras(texto: string): number {
+  return texto.match(/\S+/g)?.length ?? 0
+}
+
 function carpetaDe(ruta: string): string {
   return ruta.replace(/[\\/][^\\/]*$/, '')
 }

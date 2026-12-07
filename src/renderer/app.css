@@ -309,7 +309,7 @@ button {
 
 .lienzo {
   flex: 1;
-  overflow-y: auto;
+  overflow: auto; /* con zoom la hoja puede ser más ancha que la ventana */
   padding: var(--spacing-lg) 0;
   background: var(--color-background-canvas);
 }
@@ -364,10 +364,39 @@ button {
   height: var(--spacing-md);
 }
 
+.zoom button {
+  display: grid;
+  place-items: center;
+}
+
+.zoom button:hover:enabled {
+  background: var(--color-state-selectedStrong);
+}
+
+.zoom button:disabled {
+  color: var(--color-text-disabled);
+}
+
+/* Deslizador de 100 px: una línea con un tirador (04-principal.png) */
 .zoom-deslizador {
+  appearance: none;
   width: var(--size-zoomSliderWidth);
-  height: var(--border-width);
+  height: var(--size-statusbarHeight);
+  margin: 0;
+  background: linear-gradient(var(--color-text-secondary), var(--color-text-secondary)) center / 100% var(--border-width) no-repeat;
+  outline: none;
+}
+
+.zoom-deslizador::-webkit-slider-thumb {
+  appearance: none;
+  width: 5px; /* tirador medido a ojo en la captura; sin token */
+  height: 11px;
   background: var(--color-text-secondary);
+}
+
+.zoom-porcentaje {
+  min-width: 4ch; /* que la barra no salte al pasar de 90% a 100% */
+  text-align: right;
 }
 
 /* ---------- Menú desplegable (SPEC L4206) ---------- */
