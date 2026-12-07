@@ -1,5 +1,6 @@
 // Zoom de la hoja (REQ-010). Solo cambia cómo se ve; no se guarda en el .md ni entre sesiones.
 import { useEffect, useState } from 'react'
+import { useAcciones } from './atajos'
 
 export const ZOOM_MINIMO = 10
 export const ZOOM_MAXIMO = 500
@@ -28,33 +29,27 @@ export function deslizadorDeZoom(zoom: number): number {
     : 50 + ((zoom - ZOOM_NORMAL) / (ZOOM_MAXIMO - ZOOM_NORMAL)) * 50
 }
 
-/** Estado del zoom con sus atajos: Ctrl + y Ctrl - (SPEC L4145), Ctrl+0 (SPEC L4327) y Ctrl + rueda. */
+/**
+ * Estado del zoom con Ctrl + rueda. Los atajos de teclado (Ctrl +, Ctrl -, SPEC L4145; Ctrl+0, SPEC L4327)
+ * se cambian en Opciones (REQ-021): los atiende atajos.ts.
+ */
 export function useZoom(): [number, (zoom: number) => void] {
   const [zoom, setZoom] = useState(ZOOM_NORMAL)
 
+  useAcciones({
+    acercar: () => setZoom(acercar),
+    alejar: () => setZoom(alejar),
+    'zoom-normal': () => setZoom(ZOOM_NORMAL)
+  })
+
   useEffect(() => {
-    const alTeclear = (evento: KeyboardEvent) => {
-      if (!evento.ctrlKey || evento.altKey) return
-      const cambio =
-        evento.key === '+' || evento.key === '=' ? acercar
-        : evento.key === '-' ? alejar
-        : evento.key === '0' ? () => ZOOM_NORMAL
-        : null
-      if (!cambio) return
-      evento.preventDefault()
-      setZoom(cambio)
-    }
     const alGirarLaRueda = (evento: WheelEvent) => {
       if (!evento.ctrlKey) return
       evento.preventDefault()
       setZoom(evento.deltaY < 0 ? acercar : alejar)
     }
-    window.addEventListener('keydown', alTeclear)
     window.addEventListener('wheel', alGirarLaRueda, { passive: false })
-    return () => {
-      window.removeEventListener('keydown', alTeclear)
-      window.removeEventListener('wheel', alGirarLaRueda)
-    }
+    return () => window.removeEventListener('wheel', alGirarLaRueda)
   }, [])
 
   return [zoom, (nuevo) => setZoom(acotar(Math.round(nuevo)))]

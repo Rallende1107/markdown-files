@@ -1,12 +1,12 @@
 import { useEditorState, type Editor } from '@tiptap/react'
 import { ChevronDown } from 'lucide-react'
-import { useEffect, useState, type MouseEvent } from 'react'
+import { useState, type MouseEvent } from 'react'
+import { useAcciones, useAtajos } from './atajos'
 import { BarraBuscar } from './BarraBuscar'
-import { BotonCinta, type EstadoDeControl } from './BotonCinta'
+import { BotonCinta, conAtajo, type EstadoDeControl } from './BotonCinta'
 import { controlesDe, type Bloque, type Control, type Estilo, type Grupo } from './cintaInicio'
 import { aplicarVinculo, insertarTabla, quitarVinculo, vinculoActual, type Vinculo } from './cintaInsertar'
 import { DialogoVinculo } from './DialogoVinculo'
-import { alternarMarcas } from './marcas'
 import { cambiarMayusculas, MODOS_DE_MAYUSCULAS } from './mayusculas'
 import { MenuTabla } from './MenuTabla'
 import { useTema } from './tema'
@@ -62,7 +62,7 @@ function BloqueCinta({ bloque, editor, estados, alAbrir }: Props & { bloque: Blo
               key={estilo.id}
               className={`estilo estilo-${estilo.id}${estados[estilo.id].activo ? ' seleccionado' : ''}`}
               disabled={estados[estilo.id].deshabilitado}
-              title={estilo.nombre}
+              title={conAtajo(estilo.id, estilo.nombre)}
               onClick={() => estilo.accion?.(editor)}
             >
               {estilo.nombre}
@@ -88,24 +88,14 @@ export function Cinta(props: { grupos: Grupo[]; editor: Editor; contraida: boole
   // Barra de buscar (REQ-012): cerrada, solo buscar, o buscar y reemplazar.
   const [buscar, setBuscar] = useState<'buscar' | 'reemplazar' | null>(null)
 
-  // Ctrl+K abre el diálogo de vínculo (REQ-005 D-06); Ctrl+F y Ctrl+H, la barra de buscar (REQ-012 D-02).
-  // Ctrl+Mayús+8 (el «Ctrl+(» de la SPEC en teclado español) alterna Mostrar todo (REQ-016 D-02).
-  useEffect(() => {
-    const alTeclear = (evento: KeyboardEvent) => {
-      if (evento.ctrlKey && evento.shiftKey && !evento.altKey && evento.code === 'Digit8') {
-        evento.preventDefault()
-        return alternarMarcas(editor)
-      }
-      if (!evento.ctrlKey || evento.altKey || evento.shiftKey) return
-      const tecla = evento.key.toLowerCase()
-      if (tecla !== 'k' && tecla !== 'f' && tecla !== 'h') return
-      evento.preventDefault()
-      if (tecla === 'k') setVinculo((abierto) => abierto ?? vinculoActual(editor))
-      else setBuscar(tecla === 'f' ? (abierta) => abierta ?? 'buscar' : 'reemplazar')
-    }
-    window.addEventListener('keydown', alTeclear)
-    return () => window.removeEventListener('keydown', alTeclear)
-  }, [editor])
+  // Lo que abre la cinta desde el teclado: diálogo de vínculo (Ctrl+K, REQ-005 D-06) y barra de buscar
+  // (Ctrl+F y Ctrl+H, REQ-012 D-02). Las combinaciones vigentes están en atajos.ts (REQ-021).
+  useAtajos() // el atajo de cada botón se muestra en su información
+  useAcciones({
+    vinculo: () => setVinculo((abierto) => abierto ?? vinculoActual(editor)),
+    buscar: () => setBuscar((abierta) => abierta ?? 'buscar'),
+    reemplazar: () => setBuscar('reemplazar')
+  })
 
   function alAbrir(control: Control, boton: HTMLElement): void {
     if (control.abre === 'vinculo') return setVinculo(vinculoActual(editor))

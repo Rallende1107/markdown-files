@@ -130,23 +130,7 @@ export function useDocumento(editor: Editor): { ruta: string | null } & Comandos
   useEffect(() => {
     document.title = tituloDeVentana(null)
 
-    // Atajos internacionales (REQ-003 D-03).
-    const alTeclear = (evento: KeyboardEvent) => {
-      if (!evento.ctrlKey || evento.altKey) return
-      const tecla = evento.key.toLowerCase()
-      const comando =
-        tecla === 'n' && !evento.shiftKey ? nuevo
-        : tecla === 'o' && !evento.shiftKey ? abrir
-        : tecla === 's' && evento.shiftKey ? guardarComo
-        : tecla === 's' ? guardar
-        : null
-      if (comando) {
-        evento.preventDefault()
-        void comando()
-      }
-    }
-    window.addEventListener('keydown', alTeclear)
-
+    // Los atajos de Ctrl+N, Ctrl+O, Ctrl+S y Ctrl+Mayús+S los atiende atajos.ts (REQ-021).
     window.archivos?.alQuererCerrar(async () => {
       if (await puedeDescartar()) window.archivos?.cerrar()
     })
@@ -155,10 +139,6 @@ export function useDocumento(editor: Editor): { ruta: string | null } & Comandos
     void window.archivos?.inicial().then(async (archivo) => {
       if (archivo && (await aceptaAbrir(nombreDe(archivo.ruta), archivo.texto))) cargar(archivo.texto, archivo.ruta)
     })
-
-    return () => {
-      window.removeEventListener('keydown', alTeclear)
-    }
   }, [editor])
 
   return { ruta, nuevo, abrir, guardar, guardarComo }
