@@ -121,3 +121,57 @@
   --border-width: 1px;
   --border-focusWidth: 2px;
 }
+
+/* Tema oscuro (REQ-009): desde 03_contratos/tokens_tema_oscuro_v1.0.json. Solo colores. */
+:root[data-tema='oscuro'] {
+  --color-background-window: #01111D;
+  --color-background-titlebar: #010E1A;
+  --color-background-searchbox: #0B253A;
+  --color-background-tabrow: #01111D;
+  --color-background-toolbar: #0B2942;
+  --color-background-canvas: #010E1A;
+  --color-background-page: #011627;
+  --color-background-sidebar: #011627;
+  --color-background-chip: #0B253A;
+  --color-background-statusbar: #011627;
+  --color-background-menu: #021320;
+  --color-background-tooltip: #021320;
+  --color-background-backstage: #011627;
+  --color-background-backstageSidebar: #01111D;
+  --color-background-startSidebar: #01111D;
+  --color-background-card: #0B2942;
+  --color-text-primary: #D6DEEB;
+  --color-text-secondary: #89A4BB;
+  --color-text-navTab: #D6DEEB;
+  --color-text-tooltip: #89A4BB;
+  --color-text-placeholder: #5F7E97;
+  --color-text-disabled: #4B6479;
+  --color-text-onAccent: #EEEFFF;
+  --color-text-link: #82AAFF;
+  --color-text-icon: #D6DEEB;
+  --color-accent-default: #219FD5;
+  --color-accent-text: #82AAFF;
+  --color-accent-panelTab: #219FD5;
+  --color-border-default: #5F7E97;
+  --color-border-separator: #1D3B53;
+  --color-border-pane: #1D3B53;
+  --color-border-page: #1D3B53;
+  --color-border-menu: #5F7E97;
+  --color-border-focus: #219FD5;
+  --color-state-hover: #13344F;
+  --color-state-selected: #1D3B53;
+  --color-state-selectedBorder: #5F7E97;
+  --color-state-selectedStrong: #234D70;
+  --color-dialog-background: #011627;
+  --color-dialog-tabPage: #021320;
+  --color-dialog-titlebar: #01111D;
+  --color-dialog-field: #0B253A;
+  --color-dialog-button: #0B2942;
+  --color-dialog-buttonBorder: #5F7E97;
+  --color-dialog-accent: #219FD5;
+  --color-dialog-text: #D6DEEB;
+  --color-dialog-checkboxBorder: #5F7E97;
+  --color-dialog-optionsSidebar: #01111D;
+  --color-dialog-optionsContent: #011627;
+  --color-dialog-optionsSelected: #0B2942;
+}

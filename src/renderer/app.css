@@ -17,6 +17,11 @@ body {
   user-select: none;
 }
 
+/* Tema oscuro (REQ-009): barras de desplazamiento y campos nativos también en oscuro */
+:root[data-tema='oscuro'] {
+  color-scheme: dark;
+}
+
 #root {
   display: flex;
   flex-direction: column;

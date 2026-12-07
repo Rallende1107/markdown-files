@@ -24,8 +24,8 @@ function pulsar(editor: Editor, ...ids: string[]): string {
   return guardarMarkdown(editor.getJSON(), LF)
 }
 
-test('cintaDeInicioTieneSusSeisGruposEnOrden', () => {
-  expect(CINTA_INICIO.map((grupo) => grupo.nombre)).toEqual(['Portapapeles', 'Fuente', 'Párrafo', 'Estilos', 'Insertar', 'Edición'])
+test('cintaDeInicioTieneSusSieteGruposEnOrden', () => {
+  expect(CINTA_INICIO.map((grupo) => grupo.nombre)).toEqual(['Portapapeles', 'Fuente', 'Párrafo', 'Estilos', 'Insertar', 'Edición', 'Tema'])
 })
 
 test('soloQuedanDeshabilitadosLosSeisControlesConReqPendiente', () => {
@@ -35,7 +35,7 @@ test('soloQuedanDeshabilitadosLosSeisControlesConReqPendiente', () => {
     // REQ-008 D-02: hasta REQ-012 a REQ-016
     ['mayusculas', 'lista-multinivel', 'ordenar', 'mostrar-todo', 'buscar', 'reemplazar'].sort()
   )
-  expect(CONTROLES).toHaveLength(23 + 5) // 23 controles y 5 estilos
+  expect(CONTROLES).toHaveLength(24 + 5) // 24 controles y 5 estilos
 })
 
 test('ningunaFlechaSinMenu', () => {

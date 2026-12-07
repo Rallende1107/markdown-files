@@ -19,3 +19,15 @@ test('objetoAnchoAltoGeneraDosVariables', () => {
 test('camposDescriptivosNoGeneranVariables', () => {
   expect(css).not.toMatch(/--[\w-]*(source|note|meta|approximate|estimated|fromSystem)/)
 })
+
+// REQ-009: el tema oscuro es un segundo bloque que solo cambia colores.
+const [bloqueClaro, bloqueOscuro] = css.split(":root[data-tema='oscuro']")
+const variables = (bloque: string) => [...bloque.matchAll(/--[\w-]+(?=:)/g)].map((m) => m[0])
+
+test('temaOscuroDefineLasMismasVariablesDeColorQueElClaro', () => {
+  expect(variables(bloqueOscuro)).toEqual(variables(bloqueClaro).filter((nombre) => nombre.startsWith('--color-')))
+})
+
+test('temaOscuroNoCambiaMedidasNiTipografia', () => {
+  expect(variables(bloqueOscuro).filter((nombre) => !nombre.startsWith('--color-'))).toEqual([])
+})
