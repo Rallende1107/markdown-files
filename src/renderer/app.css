@@ -1,11 +1,359 @@
+/* Medidas y colores: siempre variables de tokens.css. Las excepciones llevan comentario. */
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
 body {
   margin: 0;
-  background: var(--color-background-canvas);
+  overflow: hidden;
+  background: var(--color-background-tabrow);
   color: var(--color-text-primary);
   font-family: var(--typography-fontFamily-base), sans-serif;
   font-size: var(--typography-fontSize-body);
+  line-height: var(--typography-lineHeight-body);
+  user-select: none;
 }
 
-.prueba {
-  margin: var(--spacing-xl);
+#root {
+  display: flex;
+  flex-direction: column;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  padding: 0;
+}
+
+/* ---------- Barra de título (SPEC L41) ---------- */
+
+.barra-titulo {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  height: var(--size-titlebarHeight);
+  padding-left: var(--spacing-md);
+  /* hueco para los tres botones de ventana que dibuja Windows */
+  padding-right: calc(var(--size-captionButton-width) * 3);
+  background: var(--color-background-titlebar);
+  color: var(--color-text-onAccent);
+  -webkit-app-region: drag;
+}
+
+.barra-titulo svg {
+  width: var(--size-iconSmall);
+  height: var(--size-iconSmall);
+}
+
+.barra-titulo .icono-app {
+  width: 20px; /* icono de aplicación; sin token */
+  height: 20px;
+  margin-right: var(--spacing-sm);
+}
+
+.acceso-rapido {
+  display: flex;
+  gap: var(--spacing-xs);
+  -webkit-app-region: no-drag;
+}
+
+.acceso-rapido button {
+  display: grid;
+  place-items: center;
+  width: var(--size-searchBox-height);
+  height: var(--size-searchBox-height);
+  border-radius: var(--radius-control);
+}
+
+.acceso-rapido button:hover {
+  background: rgb(255 255 255 / 15%); /* hover sobre color de marca; no medido en la SPEC */
+}
+
+.titulo-documento {
+  margin-left: var(--spacing-xl);
+  white-space: nowrap;
+}
+
+/* ---------- Fila de pestañas (SPEC L45, L4199) ---------- */
+
+.fila-pestanas {
+  flex: none;
+  display: flex;
+  height: var(--size-tabRowHeight);
+  padding-left: var(--spacing-xs);
+}
+
+.pestana {
+  padding: 0 var(--spacing-sm);
+  border-radius: var(--radius-control);
+}
+
+.pestana:hover {
+  background: var(--color-state-selected);
+}
+
+.pestana span {
+  display: inline-block;
+  line-height: calc(var(--size-tabRowHeight) - 10px);
+  border-bottom: 3px solid transparent; /* subrayado de pestaña activa: 2–3 px según SPEC L4199 */
+}
+
+.pestana.activa span {
+  font-weight: var(--typography-fontWeight-semibold);
+  border-bottom-color: var(--color-accent-text);
+}
+
+/* ---------- Cinta (SPEC L46, L4200–4205) ---------- */
+
+.cinta {
+  flex: none;
+  display: flex;
+  height: var(--size-ribbonHeight);
+  margin: 0 var(--spacing-sm);
+  padding: 0 var(--spacing-xs);
+  box-sizing: border-box;
+  align-items: center;
+  background: var(--color-background-toolbar);
+  border-radius: var(--radius-ribbonCard);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 15%); /* sombra no medida en la SPEC (L4273) */
+  overflow-x: auto;
+  scrollbar-width: none;
+  z-index: 1;
+}
+
+.cinta-grupo {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  height: var(--size-ribbonGroupHeight);
+  padding: 0 var(--spacing-sm);
+  border-right: var(--border-width) solid var(--color-border-separator);
+}
+
+.cinta-grupo:last-child {
+  border-right: none;
+}
+
+.cinta-grupo-cuerpo {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+.cinta-grupo-nombre {
+  text-align: center;
+  font-size: var(--typography-fontSize-caption);
+  white-space: nowrap;
+}
+
+.cinta-columna {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.cinta-filas {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.cinta-fila {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.boton-cinta {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  min-width: var(--size-ribbonButtonSmall);
+  height: var(--size-ribbonButtonSmall);
+  padding: 0 var(--spacing-xs);
+  box-sizing: border-box;
+  justify-content: center;
+  border-radius: var(--radius-control);
+  white-space: nowrap;
+}
+
+.boton-cinta .icono {
+  width: var(--size-iconSmall);
+  height: var(--size-iconSmall);
+  color: var(--color-text-icon);
+  stroke-width: 1.75;
+}
+
+.flecha {
+  width: 10px; /* flecha de menú; cabe en size.splitButtonArrowWidth */
+  height: 10px;
+  color: var(--color-text-secondary);
+}
+
+.boton-cinta.grande {
+  flex-direction: column;
+  gap: 2px;
+  min-width: 42px; /* SPEC L4201: 42–86 de ancho */
+  height: var(--size-ribbonButtonLargeHeight);
+  padding: var(--spacing-xs);
+}
+
+.boton-cinta.grande .icono {
+  width: var(--size-iconLarge);
+  height: var(--size-iconLarge);
+  stroke-width: 1.25;
+}
+
+.boton-cinta:hover:enabled,
+.estilo:hover:enabled,
+.galeria-expandir:hover {
+  background: var(--color-state-hover);
+}
+
+.boton-cinta:disabled,
+.boton-cinta:disabled .icono,
+.boton-cinta:disabled .flecha,
+.combo:disabled,
+.combo:disabled .flecha,
+.estilo:disabled {
+  color: var(--color-text-disabled);
+}
+
+.combo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--size-comboHeight);
+  padding: 0 var(--spacing-xs);
+  box-sizing: border-box;
+  background: var(--color-background-toolbar);
+  border: var(--border-width) solid var(--color-border-default);
+  border-radius: var(--radius-control);
+  white-space: nowrap;
+}
+
+.combo:disabled {
+  border-color: var(--color-border-separator);
+}
+
+/* Galería de estilos (SPEC L4204) */
+
+.galeria {
+  display: flex;
+  align-items: stretch;
+  border: var(--border-width) solid var(--color-border-separator);
+  border-radius: var(--radius-control);
+}
+
+.estilo {
+  width: var(--size-galleryCell-width);
+  height: var(--size-galleryCell-height);
+  box-sizing: border-box;
+  border: var(--border-width) solid transparent;
+  overflow: hidden;
+  white-space: nowrap;
+  font-family: var(--typography-fontFamily-document), Calibri, var(--typography-fontFamily-base), sans-serif;
+  font-size: 15px; /* tamaños de vista previa tomados a ojo de 10-inicio-cinta.png */
+}
+
+.estilo.seleccionado {
+  background: var(--color-state-selected);
+  border-color: var(--color-state-selectedBorder);
+}
+
+.estilo-titulo-1 {
+  font-size: 24px;
+}
+
+.estilo-titulo-2 {
+  font-size: 19px;
+}
+
+.estilo-titulo-1:enabled,
+.estilo-titulo-2:enabled {
+  color: var(--color-accent-text); /* el color de título del tema de Word no está en los tokens */
+}
+
+.estilo-titulo {
+  font-size: 32px;
+}
+
+.galeria-expandir {
+  width: var(--size-iconSmall);
+  display: grid;
+  place-items: center;
+  border-left: var(--border-width) solid var(--color-border-separator);
+}
+
+/* ---------- Lienzo y hoja (SPEC L50) ---------- */
+
+.lienzo {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--spacing-lg) 0;
+  background: var(--color-background-canvas);
+}
+
+.hoja {
+  width: var(--size-pageWidthAt100);
+  margin: 0 auto;
+  background: var(--color-background-page);
+  border: var(--border-width) solid var(--color-border-page);
+  user-select: text;
+  cursor: text;
+}
+
+.hoja .ProseMirror {
+  /* Proporción carta y márgenes del documento nuevo de Word (SPEC L4065–4066, L4072) */
+  min-height: calc(var(--size-pageWidthAt100) * 27.94 / 21.59);
+  padding: 2.5cm 3cm;
+  box-sizing: border-box;
+  outline: none;
+  font-family: var(--typography-fontFamily-document), Calibri, var(--typography-fontFamily-base), sans-serif;
+  font-size: 12pt;
+  line-height: 1.16; /* interlineado y espacio posterior por defecto: SPEC L4038–4039 */
+}
+
+.hoja .ProseMirror p {
+  margin: 0 0 8pt;
+}
+
+/* ---------- Barra de estado (SPEC L52, L4133) ---------- */
+
+.barra-estado {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--size-statusbarHeight);
+  padding: 0 var(--spacing-md);
+  background: var(--color-background-statusbar);
+  border-top: var(--border-width) solid var(--color-border-separator);
+  white-space: nowrap;
+}
+
+.zoom {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  color: var(--color-text-secondary);
+}
+
+.zoom svg {
+  width: var(--spacing-md);
+  height: var(--spacing-md);
+}
+
+.zoom-deslizador {
+  width: var(--size-zoomSliderWidth);
+  height: var(--border-width);
+  background: var(--color-text-secondary);
 }

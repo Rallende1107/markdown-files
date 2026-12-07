@@ -5,6 +5,15 @@ function crearVentana(): void {
   const ventana = new BrowserWindow({
     width: 1280,
     height: 800,
+    title: 'MD Editor',
+    // Sin marco: la barra de título la dibuja el renderer y Windows superpone sus tres botones.
+    // Única excepción a «tokens, no literales» (REQ-002 §4.1): el proceso principal no lee CSS.
+    titleBarStyle: 'hidden',
+    titleBarOverlay: {
+      color: '#185ABD', // color.background.titlebar
+      symbolColor: '#FFFFFF', // color.text.onAccent
+      height: 48 // size.titlebarHeight
+    },
     webPreferences: {
       preload: join(__dirname, '../preload/index.js'),
       contextIsolation: true,
