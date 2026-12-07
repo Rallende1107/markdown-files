@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { abrirMarkdown, contenidoNoSoportado, guardarMarkdown, rutaDeImagen } from './markdown'
+import { abrirMarkdown, compactarTabla, contenidoNoSoportado, guardarMarkdown, rutaDeImagen } from './markdown'
 
 /** Abre y guarda sin editar. */
 function idaYVuelta(texto: string): string {
@@ -24,12 +24,31 @@ test('listasAnidadasYDeTareasSeConservan', () => {
 
 test('tablaSeConserva', () => {
   const md = '| Col A | Col B |\n|:------|------:|\n| a1 | b1 |\n| a2 **x** | `b2` |\n'
-  const salida = idaYVuelta(md)
-  // La tabla se reescribe alineada: se compara celda a celda, no el espaciado.
-  const celdas = (t: string) => t.split('\n').filter((l) => l.startsWith('|')).map((l) => l.split('|').map((c) => c.trim()))
-  expect(celdas(salida)[0]).toEqual(celdas(md)[0])
-  expect(celdas(salida).slice(2)).toEqual(celdas(md).slice(2))
-  expect(salida).toMatch(/\| :-+ \| -+: \|/) // conserva la alineación de columnas
+  // Se conservan las celdas y la alineación de columnas; el separador queda con tres guiones.
+  expect(idaYVuelta(md)).toBe('| Col A | Col B |\n| :--- | ---: |\n| a1 | b1 |\n| a2 **x** | `b2` |\n')
+})
+
+// REQ-007: la tabla no se rellena con espacios ni lleva líneas en blanco de más.
+test('tablaSeGuardaCompacta', () => {
+  const md =
+    'Antes.\n\n| Campo | Valor |\n| --- | --- |\n| **Versión** | 0.2 (reemplaza a la 0.1 del mismo día) |\n|  | celda anterior vacía |\n\nDespués.\n'
+  expect(idaYVuelta(md)).toBe(md)
+})
+
+test('tablaCompactaConservaLasTresAlineaciones', () => {
+  const md = '| a | b | c |\n| :--- | ---: | :---: |\n| 1 | 2 | 3 |\n'
+  expect(idaYVuelta(md)).toBe(md)
+})
+
+test('barraDentroDeUnaCeldaNoLaParte', () => {
+  const md = '| a | b |\n| --- | --- |\n| `x \\| y` | z \\| w |\n'
+  expect(idaYVuelta(md)).toBe(md)
+  expect(compactarTabla('| a \\| b   | c    |\n| ------- | ---- |')).toBe('| a \\| b | c |\n| --- | --- |')
+})
+
+test('tablaAlFinalDeUnaListaODeUnaCitaSigueSiendoTabla', () => {
+  const md = '> | a | b |\n> | --- | --- |\n> | 1 | 2 |\n'
+  expect(idaYVuelta(md)).toBe(md)
 })
 
 test('bloqueDeCodigoYCitaSeConservan', () => {

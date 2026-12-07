@@ -35,8 +35,8 @@ nunca escritos a mano.
 
 | Ítem | Estado |
 |------|--------|
-| REQ implementados | REQ-001 (fundaciones), REQ-002 (ventana principal), REQ-003 (archivo), REQ-004 (formato desde Inicio), REQ-005 (insertar tabla, imagen y vínculo) |
+| REQ implementados | REQ-001 (fundaciones), REQ-002 (ventana principal), REQ-003 (archivo), REQ-004 (formato desde Inicio), REQ-005 (insertar tabla, imagen y vínculo), REQ-007 (tablas compactas al guardar) |
 | Interfaz | Barra de título, pestañas, cinta de Inicio, hoja editable y barra de estado. Abre, muestra y guarda `.md` (menú Archivo, Ctrl+N/O/S). La cinta de Inicio da formato (negrita, cursiva, subrayado, tachado, listas, sangría, títulos, cita, línea horizontal); sin menús desplegables. La pestaña Insertar trae Tabla (cuadrícula), Imágenes (desde el equipo) y Vínculo (diálogo, Ctrl+K). Una tabla insertada solo crece en filas con Tab; el resto de su edición es REQ-006 |
-| Tests | 46/46 |
-| Markdown | CommonMark + GFM; ver `../03_contratos/dialecto_markdown_v1.1.md` y `mapeo_comando_markdown_v1.1.md`. HTML incrustado y notas al pie no se conservan (se avisa al abrir) |
+| Tests | 50/50 |
+| Markdown | CommonMark + GFM; ver `../03_contratos/dialecto_markdown_v1.2.md` y `mapeo_comando_markdown_v1.1.md`. HTML incrustado y notas al pie no se conservan (se avisa al abrir) |
 | Ejecutable | Portable x64, 108 MB, sin icono propio ni firma |

@@ -3,7 +3,7 @@
 import { mergeAttributes, type JSONContent } from '@tiptap/core'
 import Image from '@tiptap/extension-image'
 import { TaskItem, TaskList } from '@tiptap/extension-list'
-import { TableKit } from '@tiptap/extension-table'
+import { Table, TableKit } from '@tiptap/extension-table'
 import { MarkdownManager } from '@tiptap/markdown'
 import StarterKit from '@tiptap/starter-kit'
 
@@ -65,8 +65,44 @@ const Imagen = Image.extend({
 })
 
 /** Extensiones del editor: CommonMark + GFM (REQ-003 D-01). */
+/** Celdas de una fila de tabla Markdown. Un `|` precedido de `\` es texto de la celda, no un separador. */
+function celdasDe(fila: string): string[] {
+  const celdas: string[] = []
+  let celda = ''
+  for (let i = 0; i < fila.length; i++) {
+    if (fila[i] === '\\') celda += fila[i] + (fila[++i] ?? '')
+    else if (fila[i] === '|') {
+      celdas.push(celda.trim())
+      celda = ''
+    } else celda += fila[i]
+  }
+  return celdas.slice(1) // lo que hay antes del primer `|` no es una celda
+}
+
+/**
+ * La librería alinea las columnas con espacios y guiones, lo que alarga las filas y cambia la
+ * tabla entera al tocar una celda. Aquí se deja compacta: `| a | b |` y `| --- | --- |` (REQ-007).
+ */
+export function compactarTabla(tabla: string): string {
+  return tabla
+    .trim()
+    .split('\n')
+    .map((fila, i) => {
+      const celdas = celdasDe(fila)
+      // La segunda fila es el separador: conserva los `:` de alineación.
+      return `| ${(i === 1 ? celdas.map((celda) => celda.replace(/-+/, '---')) : celdas).join(' | ')} |`
+    })
+    .join('\n')
+}
+
+const Tabla = Table.extend({
+  renderMarkdown(nodo, ayudas, contexto) {
+    return compactarTabla(this.parent?.(nodo, ayudas, contexto) ?? '')
+  }
+})
+
 // El clic en un vínculo solo coloca el cursor: la aplicación no abre páginas (REQ-005 PROB-02).
-export const EXTENSIONES = [StarterKit.configure({ link: { openOnClick: false } }), TableKit, TaskList, TaskItem.configure({ nested: true }), Imagen]
+export const EXTENSIONES = [StarterKit.configure({ link: { openOnClick: false } }), TableKit.configure({ table: false }), Tabla, TaskList, TaskItem.configure({ nested: true }), Imagen]
 
 const gestor = new MarkdownManager({ extensions: EXTENSIONES })
 
