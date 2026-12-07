@@ -1,3 +1,18 @@
+import { BarraEstado } from './BarraEstado'
+import { BarraTitulo } from './BarraTitulo'
+import { Cinta } from './Cinta'
+import { CINTA_INICIO } from './cintaInicio'
+import { FilaPestanas } from './FilaPestanas'
+import { Hoja } from './Hoja'
+
 export function App() {
-  return <p className="prueba">gui-markdown-files — ventana de prueba (REQ-001)</p>
+  return (
+    <>
+      <BarraTitulo documento="Documento1" />
+      <FilaPestanas />
+      <Cinta grupos={CINTA_INICIO} />
+      <Hoja />
+      <BarraEstado />
+    </>
+  )
 }

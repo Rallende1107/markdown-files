@@ -14,7 +14,7 @@
   },
   "build": {
     "appId": "gui-markdown-files",
-    "productName": "gui-markdown-files",
+    "productName": "MD Editor",
     "files": [
       "out/**"
     ],
@@ -26,6 +26,10 @@
     }
   },
   "dependencies": {
+    "@tiptap/pm": "^3.35.1",
+    "@tiptap/react": "^3.35.1",
+    "@tiptap/starter-kit": "^3.35.1",
+    "lucide-react": "^1.88.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
@@ -36,7 +40,7 @@
     "@vitejs/plugin-react": "^6.3.1",
     "electron": "^45.6.1",
     "electron-builder": "^26.18.0",
-    "electron-vite ": "^6.0.0",
+    "electron-vite": "^6.0.0",
     "typescript": "^7.0.2",
     "vite": "^8.4.1",
     "vitest": "^5.1.2"
