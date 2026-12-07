@@ -35,10 +35,10 @@ export type Control = {
   icono?: LucideIcon
   texto?: string // texto visible junto al icono
   flecha?: boolean // abre un menú
-  deshabilitado?: boolean // posible en Markdown, pero espera su REQ (REQ-008 D-02: REQ-013 a REQ-016)
+  deshabilitado?: boolean // posible en Markdown, pero espera su REQ (REQ-008 D-02: REQ-014 a REQ-016)
   atajo?: string // se muestra en el tooltip
   accion?: (editor: Editor) => void // todo control habilitado tiene una, o abre algo
-  abre?: 'tabla' | 'vinculo' | 'buscar' | 'reemplazar' // en vez de actuar, abre el menú Tabla, el diálogo de vínculo (REQ-005) o la barra de buscar (REQ-012)
+  abre?: 'tabla' | 'mayusculas' | 'vinculo' | 'buscar' | 'reemplazar' // en vez de actuar, abre el menú Tabla, el de mayúsculas (REQ-013), el diálogo de vínculo (REQ-005) o la barra de buscar (REQ-012)
   activo?: (editor: Editor) => boolean // se dibuja activado (p. ej. Negrita sobre texto en negrita)
   disponible?: (editor: Editor) => boolean // false = deshabilitado en este momento
 }
@@ -100,7 +100,7 @@ export const CINTA_INICIO: Grupo[] = [
           ],
           [
             { id: 'borrar-formato', nombre: 'Borrar formato', icono: RemoveFormatting, accion: (e) => e.chain().focus().unsetAllMarks().run() },
-            { id: 'mayusculas', nombre: 'Cambiar mayúsculas y minúsculas', icono: CaseSensitive, flecha: true, deshabilitado: true }
+            { id: 'mayusculas', nombre: 'Cambiar mayúsculas y minúsculas', icono: CaseSensitive, flecha: true, abre: 'mayusculas', disponible: haySeleccion }
           ]
         ]
       }

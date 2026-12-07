@@ -6,6 +6,7 @@ import { BotonCinta, type EstadoDeControl } from './BotonCinta'
 import { controlesDe, type Bloque, type Control, type Estilo, type Grupo } from './cintaInicio'
 import { aplicarVinculo, insertarTabla, quitarVinculo, vinculoActual, type Vinculo } from './cintaInsertar'
 import { DialogoVinculo } from './DialogoVinculo'
+import { cambiarMayusculas, MODOS_DE_MAYUSCULAS } from './mayusculas'
 import { MenuTabla } from './MenuTabla'
 import { useTema } from './tema'
 
@@ -81,6 +82,7 @@ export function Cinta(props: { grupos: Grupo[]; editor: Editor; contraida: boole
   })
   // Lo único que se abre desde la cinta (REQ-005): el menú Tabla, bajo su botón, y el diálogo de vínculo.
   const [menuTabla, setMenuTabla] = useState<{ left: number; top: number } | null>(null)
+  const [menuMayusculas, setMenuMayusculas] = useState<{ left: number; top: number } | null>(null)
   const [vinculo, setVinculo] = useState<Vinculo | null>(null)
   // Barra de buscar (REQ-012): cerrada, solo buscar, o buscar y reemplazar.
   const [buscar, setBuscar] = useState<'buscar' | 'reemplazar' | null>(null)
@@ -103,7 +105,8 @@ export function Cinta(props: { grupos: Grupo[]; editor: Editor; contraida: boole
     if (control.abre === 'vinculo') return setVinculo(vinculoActual(editor))
     if (control.abre === 'buscar' || control.abre === 'reemplazar') return setBuscar(control.abre)
     const { left, bottom } = boton.getBoundingClientRect()
-    setMenuTabla({ left, top: bottom })
+    if (control.abre === 'mayusculas') setMenuMayusculas({ left, top: bottom })
+    else setMenuTabla({ left, top: bottom })
   }
 
   function cerrarVinculo(accion?: () => void): void {
@@ -139,6 +142,26 @@ export function Cinta(props: { grupos: Grupo[]; editor: Editor; contraida: boole
             <ChevronDown className="flecha" />
           </button>
         </div>
+      )}
+      {menuMayusculas && (
+        // Menú de Cambiar mayúsculas y minúsculas (REQ-013): las cinco entradas de la SPEC.
+        <>
+          <div className="menu-fondo" onMouseDown={(evento) => evento.preventDefault()} onClick={() => setMenuMayusculas(null)} />
+          <div className="menu menu-de-cinta" role="menu" style={menuMayusculas} onMouseDown={(evento) => evento.preventDefault()}>
+            {MODOS_DE_MAYUSCULAS.map((modo) => (
+              <button
+                key={modo.id}
+                role="menuitem"
+                onClick={() => {
+                  setMenuMayusculas(null)
+                  cambiarMayusculas(editor, modo.id)
+                }}
+              >
+                {modo.nombre}
+              </button>
+            ))}
+          </div>
+        </>
       )}
       {menuTabla && (
         <MenuTabla
