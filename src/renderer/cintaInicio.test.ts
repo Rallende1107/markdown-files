@@ -28,12 +28,12 @@ test('cintaDeInicioTieneSusSieteGruposEnOrden', () => {
   expect(CINTA_INICIO.map((grupo) => grupo.nombre)).toEqual(['Portapapeles', 'Fuente', 'Párrafo', 'Estilos', 'Insertar', 'Edición', 'Tema'])
 })
 
-test('soloQuedanDeshabilitadosLosSeisControlesConReqPendiente', () => {
+test('soloQuedanDeshabilitadosLosCuatroControlesConReqPendiente', () => {
   const deshabilitados = CONTROLES.filter((control) => control.deshabilitado).map((control) => control.id)
 
   expect(deshabilitados.sort()).toEqual(
-    // REQ-008 D-02: hasta REQ-012 a REQ-016
-    ['mayusculas', 'lista-multinivel', 'ordenar', 'mostrar-todo', 'buscar', 'reemplazar'].sort()
+    // REQ-008 D-02: hasta REQ-013 a REQ-016
+    ['mayusculas', 'lista-multinivel', 'ordenar', 'mostrar-todo'].sort()
   )
   expect(CONTROLES).toHaveLength(24 + 5) // 24 controles y 5 estilos
 })

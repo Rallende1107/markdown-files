@@ -1,6 +1,7 @@
 import { useEditorState, type Editor } from '@tiptap/react'
 import { ChevronDown } from 'lucide-react'
 import { useEffect, useState, type MouseEvent } from 'react'
+import { BarraBuscar } from './BarraBuscar'
 import { BotonCinta, type EstadoDeControl } from './BotonCinta'
 import { controlesDe, type Bloque, type Control, type Estilo, type Grupo } from './cintaInicio'
 import { aplicarVinculo, insertarTabla, quitarVinculo, vinculoActual, type Vinculo } from './cintaInsertar'
@@ -81,13 +82,18 @@ export function Cinta(props: { grupos: Grupo[]; editor: Editor; contraida: boole
   // Lo único que se abre desde la cinta (REQ-005): el menú Tabla, bajo su botón, y el diálogo de vínculo.
   const [menuTabla, setMenuTabla] = useState<{ left: number; top: number } | null>(null)
   const [vinculo, setVinculo] = useState<Vinculo | null>(null)
+  // Barra de buscar (REQ-012): cerrada, solo buscar, o buscar y reemplazar.
+  const [buscar, setBuscar] = useState<'buscar' | 'reemplazar' | null>(null)
 
-  // Ctrl+K abre el diálogo de vínculo (REQ-005 D-06).
+  // Ctrl+K abre el diálogo de vínculo (REQ-005 D-06); Ctrl+F y Ctrl+H, la barra de buscar (REQ-012 D-02).
   useEffect(() => {
     const alTeclear = (evento: KeyboardEvent) => {
-      if (!evento.ctrlKey || evento.altKey || evento.shiftKey || evento.key.toLowerCase() !== 'k') return
+      if (!evento.ctrlKey || evento.altKey || evento.shiftKey) return
+      const tecla = evento.key.toLowerCase()
+      if (tecla !== 'k' && tecla !== 'f' && tecla !== 'h') return
       evento.preventDefault()
-      setVinculo((abierto) => abierto ?? vinculoActual(editor))
+      if (tecla === 'k') setVinculo((abierto) => abierto ?? vinculoActual(editor))
+      else setBuscar(tecla === 'f' ? (abierta) => abierta ?? 'buscar' : 'reemplazar')
     }
     window.addEventListener('keydown', alTeclear)
     return () => window.removeEventListener('keydown', alTeclear)
@@ -95,6 +101,7 @@ export function Cinta(props: { grupos: Grupo[]; editor: Editor; contraida: boole
 
   function alAbrir(control: Control, boton: HTMLElement): void {
     if (control.abre === 'vinculo') return setVinculo(vinculoActual(editor))
+    if (control.abre === 'buscar' || control.abre === 'reemplazar') return setBuscar(control.abre)
     const { left, bottom } = boton.getBoundingClientRect()
     setMenuTabla({ left, top: bottom })
   }
@@ -140,6 +147,17 @@ export function Cinta(props: { grupos: Grupo[]; editor: Editor; contraida: boole
           alElegir={(columnas, filas) => {
             setMenuTabla(null)
             insertarTabla(editor, columnas, filas)
+          }}
+        />
+      )}
+      {buscar && (
+        <BarraBuscar
+          editor={editor}
+          conReemplazo={buscar === 'reemplazar'}
+          cintaContraida={props.contraida}
+          alCerrar={() => {
+            setBuscar(null)
+            editor.commands.focus()
           }}
         />
       )}

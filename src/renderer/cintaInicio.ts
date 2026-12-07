@@ -35,10 +35,10 @@ export type Control = {
   icono?: LucideIcon
   texto?: string // texto visible junto al icono
   flecha?: boolean // abre un menú
-  deshabilitado?: boolean // posible en Markdown, pero espera su REQ (REQ-008 D-02: REQ-012 a REQ-016)
+  deshabilitado?: boolean // posible en Markdown, pero espera su REQ (REQ-008 D-02: REQ-013 a REQ-016)
   atajo?: string // se muestra en el tooltip
   accion?: (editor: Editor) => void // todo control habilitado tiene una, o abre algo
-  abre?: 'tabla' | 'vinculo' // en vez de actuar, abre el menú Tabla o el diálogo de vínculo (REQ-005)
+  abre?: 'tabla' | 'vinculo' | 'buscar' | 'reemplazar' // en vez de actuar, abre el menú Tabla, el diálogo de vínculo (REQ-005) o la barra de buscar (REQ-012)
   activo?: (editor: Editor) => boolean // se dibuja activado (p. ej. Negrita sobre texto en negrita)
   disponible?: (editor: Editor) => boolean // false = deshabilitado en este momento
 }
@@ -165,8 +165,8 @@ export const CINTA_INICIO: Grupo[] = [
       {
         tipo: 'columna',
         controles: [
-          { id: 'buscar', nombre: 'Buscar', icono: Search, texto: 'Buscar', deshabilitado: true },
-          { id: 'reemplazar', nombre: 'Reemplazar', icono: Replace, texto: 'Reemplazar', deshabilitado: true },
+          { id: 'buscar', nombre: 'Buscar', atajo: 'Ctrl+F', icono: Search, texto: 'Buscar', abre: 'buscar' },
+          { id: 'reemplazar', nombre: 'Reemplazar', atajo: 'Ctrl+H', icono: Replace, texto: 'Reemplazar', abre: 'reemplazar' },
           { id: 'seleccionar', nombre: 'Seleccionar todo', atajo: 'Ctrl+A', icono: MousePointer, texto: 'Seleccionar', accion: (e) => e.chain().focus().selectAll().run() }
         ]
       }
