@@ -33,7 +33,7 @@ test('soloQuedaDeshabilitadoElControlConReqPendiente', () => {
 
   // REQ-008 D-02: con REQ-016 ya no queda ninguno esperando su REQ
   expect(deshabilitados).toEqual([])
-  expect(CONTROLES).toHaveLength(24 + 5) // 24 controles y 5 estilos
+  expect(CONTROLES).toHaveLength(25 + 5) // 25 controles (REQ-017 suma Tabla de contenido) y 5 estilos
 })
 
 test('ningunaFlechaSinMenu', () => {

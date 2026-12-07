@@ -1,8 +1,10 @@
 // Grupo Insertar de la cinta de Inicio y lo que hace cada control (REQ-005; REQ-008 lo pasó a Inicio).
 // Solo lo que Markdown permite (D-01): tabla, imagen y vínculo. Nombres según SPEC.md L2029–2057.
+// REQ-017: tabla de contenido.
 import type { Editor } from '@tiptap/core'
-import { Image, Link, Table } from 'lucide-react'
+import { Image, Link, Table, TableOfContents } from 'lucide-react'
 import type { Grupo } from './cintaInicio'
+import { insertarIndice, puedeInsertarIndice } from './indice'
 import { imagenDesde } from './markdown'
 
 /** Tamaño de la cuadrícula del menú Tabla (screenshots/11-insertar-m03-tabla.png). */
@@ -69,6 +71,11 @@ export const GRUPO_INSERTAR: Grupo = {
     {
       tipo: 'grande',
       control: { id: 'vinculo', nombre: 'Vínculo', atajo: 'Ctrl+K', icono: Link, texto: 'Vínculo', flecha: true, abre: 'vinculo', activo: (e) => e.isActive('link') }
+    },
+    {
+      // REQ-017 D-01: en Word está en Referencias (SPEC.md L3009); aquí, en Insertar de Inicio.
+      tipo: 'grande',
+      control: { id: 'tabla-de-contenido', nombre: 'Tabla de contenido', icono: TableOfContents, texto: 'Tabla de contenido', accion: insertarIndice, disponible: puedeInsertarIndice }
     }
   ]
 }

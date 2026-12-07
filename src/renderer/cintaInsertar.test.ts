@@ -22,7 +22,7 @@ afterEach(() => fijarCarpetaDeImagenes(''))
 
 test('grupoInsertarSoloTraeLoQueMarkdownPermite', () => {
   expect(GRUPO_INSERTAR.nombre).toBe('Insertar')
-  expect(CONTROLES.map((control) => control.id)).toEqual(['tabla', 'imagenes', 'vinculo'])
+  expect(CONTROLES.map((control) => control.id)).toEqual(['tabla', 'imagenes', 'vinculo', 'tabla-de-contenido'])
 })
 
 test('todoControlHabilitadoDeInsertarActuaOAbreAlgo', () => {
