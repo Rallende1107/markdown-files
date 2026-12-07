@@ -5,6 +5,7 @@ import { BarraTitulo } from './BarraTitulo'
 import { Cinta } from './Cinta'
 import { CINTA_INICIO } from './cintaInicio'
 import { nombreDe, useDocumento } from './documento'
+import { aplicarPendiente } from './copiarFormato'
 import { FilaPestanas } from './FilaPestanas'
 import { irAlTitulo } from './indice'
 import { EXTENSIONES } from './markdown'
@@ -60,6 +61,9 @@ export function App() {
             evento.preventDefault()
             irAlTitulo(editor, href)
           }}
+          // Copiar formato pendiente: se aplica al soltar el ratón sobre el destino (REQ-020). Se espera a
+          // que el editor lea la selección recién hecha con el ratón.
+          onMouseUp={() => setTimeout(() => aplicarPendiente(editor))}
         />
       </main>
       {menuDeTabla && <MenuContextualTabla editor={editor} punto={menuDeTabla} alCerrar={() => setMenuDeTabla(null)} />}
