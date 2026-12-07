@@ -16,6 +16,8 @@ export function App() {
   const documento = useDocumento(editor)
   const [pestana, setPestana] = useState<Pestana>('Inicio')
   const [zoom, setZoom] = useZoom()
+  // REQ-011: la cinta empieza desplegada y no se recuerda entre sesiones (D-03).
+  const [cintaContraida, setCintaContraida] = useState(false)
   const [menuDeTabla, setMenuDeTabla] = useState<Punto | null>(null)
 
   return (
@@ -24,6 +26,8 @@ export function App() {
       <FilaPestanas
         activa={pestana}
         alCambiar={setPestana}
+        contraida={cintaContraida}
+        alContraer={setCintaContraida}
         menuArchivo={[
           { texto: 'Nuevo', atajo: 'Ctrl+N', accion: documento.nuevo },
           { texto: 'Abrir', atajo: 'Ctrl+O', accion: documento.abrir },
@@ -31,7 +35,12 @@ export function App() {
           { texto: 'Guardar como', atajo: 'Ctrl+Mayús+S', accion: documento.guardarComo }
         ]}
       />
-      <Cinta grupos={pestana === 'Insertar' ? CINTA_INSERTAR : CINTA_INICIO} editor={editor} />
+      <Cinta
+        grupos={pestana === 'Insertar' ? CINTA_INSERTAR : CINTA_INICIO}
+        editor={editor}
+        contraida={cintaContraida}
+        alContraer={() => setCintaContraida(true)}
+      />
       <main
         className="lienzo"
         // Clic derecho sobre una tabla: menú para editarla (REQ-006).

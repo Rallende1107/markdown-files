@@ -72,7 +72,8 @@ function BloqueCinta({ bloque, editor, estados, alAbrir }: Props & { bloque: Blo
   }
 }
 
-export function Cinta({ grupos, editor }: { grupos: Grupo[]; editor: Editor }) {
+export function Cinta(props: { grupos: Grupo[]; editor: Editor; contraida: boolean; alContraer: () => void }) {
+  const { grupos, editor } = props
   const estados = useEditorState({
     editor,
     selector: ({ editor }) =>
@@ -107,19 +108,32 @@ export function Cinta({ grupos, editor }: { grupos: Grupo[]; editor: Editor }) {
 
   return (
     <>
-      {/* preventDefault en mousedown: pulsar un botón no le quita el foco ni la selección a la hoja. */}
-      <div className="cinta" onMouseDown={(evento) => evento.preventDefault()}>
-        {grupos.map((grupo) => (
-          <section key={grupo.nombre} className="cinta-grupo">
-            <div className="cinta-grupo-cuerpo">
-              {grupo.bloques.map((bloque, i) => (
-                <BloqueCinta key={i} bloque={bloque} editor={editor} estados={estados} alAbrir={alAbrir} />
-              ))}
-            </div>
-            <div className="cinta-grupo-nombre">{grupo.nombre}</div>
-          </section>
-        ))}
-      </div>
+      {/* Contraída (REQ-011) no se dibuja, pero Ctrl+K y el diálogo de vínculo siguen funcionando. */}
+      {!props.contraida && (
+        // preventDefault en mousedown: pulsar un botón no le quita el foco ni la selección a la hoja.
+        <div className="cinta-marco" onMouseDown={(evento) => evento.preventDefault()}>
+          <div className="cinta">
+            {grupos.map((grupo) => (
+              <section key={grupo.nombre} className="cinta-grupo">
+                <div className="cinta-grupo-cuerpo">
+                  {grupo.bloques.map((bloque, i) => (
+                    <BloqueCinta key={i} bloque={bloque} editor={editor} estados={estados} alAbrir={alAbrir} />
+                  ))}
+                </div>
+                <div className="cinta-grupo-nombre">{grupo.nombre}</div>
+              </section>
+            ))}
+          </div>
+          <button
+            className="cinta-contraer"
+            title="Opciones de presentación de la cinta"
+            aria-label="Opciones de presentación de la cinta"
+            onClick={props.alContraer}
+          >
+            <ChevronDown className="flecha" />
+          </button>
+        </div>
+      )}
       {menuTabla && (
         <MenuTabla
           posicion={menuTabla}

@@ -700,3 +700,28 @@ button {
   top: calc((var(--spacing-xs) + var(--border-width)) * -1);
   border-top: var(--border-width) solid var(--color-border-separator);
 }
+
+/* ---------- Contraer la cinta (REQ-011; SPEC L48) ---------- */
+
+.cinta-marco {
+  flex: none;
+  position: relative;
+  z-index: 1;
+}
+
+/* Flecha de 20×20 en la esquina inferior derecha de la cinta */
+.cinta-contraer {
+  position: absolute;
+  right: calc(var(--spacing-sm) + var(--spacing-xs));
+  bottom: var(--spacing-xs);
+  display: grid;
+  place-items: center;
+  width: 20px; /* SPEC L48: 20×20; sin token */
+  height: 20px;
+  border-radius: var(--radius-control);
+  background: var(--color-background-toolbar);
+}
+
+.cinta-contraer:hover {
+  background: var(--color-state-hover);
+}
