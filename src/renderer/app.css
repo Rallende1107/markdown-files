@@ -537,6 +537,10 @@ button {
 /* ---------- Pestaña Insertar (REQ-005) ---------- */
 
 /* Menú Tabla: se abre bajo su botón (11-insertar-m03-tabla.png). Fijo porque la cinta recorta lo que sobresale. */
+.menu-de-cinta {
+  position: fixed; /* se abre bajo su botón, como el de Tabla */
+}
+
 .menu-tabla {
   position: fixed;
   min-width: 0;
