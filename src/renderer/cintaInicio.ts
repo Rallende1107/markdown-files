@@ -3,6 +3,7 @@
 // Nombres según SPEC.md L1258–1330. Esta lista es el catálogo de comandos: no hay otro registro.
 import type { Editor } from '@tiptap/core'
 import { GRUPO_INSERTAR } from './cintaInsertar'
+import { alternarCopiarFormato, formatoPendiente } from './copiarFormato'
 import { alternarMarcas, marcasVisibles } from './marcas'
 import { ordenar, puedeOrdenar } from './ordenar'
 import { alternarTema, temaActual } from './tema'
@@ -21,6 +22,7 @@ import {
   ListOrdered,
   Moon,
   MousePointer,
+  Paintbrush,
   Pilcrow,
   RemoveFormatting,
   Replace,
@@ -83,7 +85,9 @@ export const CINTA_INICIO: Grupo[] = [
         tipo: 'columna',
         controles: [
           { id: 'cortar', nombre: 'Cortar', atajo: 'Ctrl+X', icono: Scissors, texto: 'Cortar', accion: portapapeles('cut'), disponible: haySeleccion },
-          { id: 'copiar', nombre: 'Copiar', atajo: 'Ctrl+C', icono: Copy, texto: 'Copiar', accion: portapapeles('copy'), disponible: haySeleccion }
+          { id: 'copiar', nombre: 'Copiar', atajo: 'Ctrl+C', icono: Copy, texto: 'Copiar', accion: portapapeles('copy'), disponible: haySeleccion },
+          // REQ-020: vuelve a la cinta (cambia REQ-008 D-01); sin los atajos Alt+Ctrl+C/V de la SPEC (D-03).
+          { id: 'copiar-formato', nombre: 'Copiar formato', icono: Paintbrush, texto: 'Copiar formato', accion: alternarCopiarFormato, activo: (e) => formatoPendiente(e) !== null }
         ]
       }
     ]
